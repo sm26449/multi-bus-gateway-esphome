@@ -1,0 +1,75 @@
+{
+ "schema_version": 2,
+ "id": "kincony_kc868_a2v3",
+ "version": "1.0.0",
+ "name": "KinCony KC868-A2v3 (ESP32-S3)",
+ "vendor": "KinCony",
+ "licence": "CC-BY-4.0",
+ "family": "esp32s3",
+ "board": "esp32-s3-devkitc-1",
+ "flash": "16MB",
+ "module": "ESP32-S3-WROOM-1 N16R8 (the shop photos also show the -1U with an IPEX antenna)",
+ "psram": true,
+ "psram_mode": "octal",
+ "revision": "v3 (ESP32-S3, W5500)",
+ "identify": "an ESP32-S3 module, a W5500 Ethernet chip, a DS3231 RTC with a CR1220 battery, an SD slot and an SSD1306 display; the original A2 has an ESP32 with a LAN8720 (its own profile)",
+ "usb": "native",
+ "network": "wifi+ethernet",
+ "ethernet": {"type": "W5500", "clk_pin": "GPIO42", "mosi_pin": "GPIO43", "miso_pin": "GPIO44",
+              "cs_pin": "GPIO41", "interrupt_pin": "GPIO2", "reset_pin": "GPIO1"},
+ "programming": "USB-C (the S3's own USB); S1 is reset, S2 is download (GPIO0): hold S2 while pressing S1 for the first flash",
+ "power": "12–24 V DC, with a reverse-polarity (NTC) protection circuit",
+ "buses": [
+  {"id": "i2c_a", "type": "i2c", "sda": 48, "scl": 47, "frequency": "400kHz",
+   "note": "also brought out to the I2C extender header"},
+  {"id": "rs485", "type": "uart", "label": "RS485", "tx": 7, "rx": 15, "transceiver": "auto-direction (no DE pin documented)"},
+  {"id": "gsm", "type": "uart", "label": "GSM (SIM7600E/G 4G or SIM800L 2G socket)", "tx": 10, "rx": 9,
+   "note": "KinCony's ESPHome example runs it at 115200 baud for the SIM7600"}
+ ],
+ "fixed": [
+  {"kind": "relay", "id": "relay_1", "name": "Relay 1", "gpio": 40, "restore_mode": "ALWAYS_OFF",
+   "electrical": {"range": "relay_250VAC_10A"}, "note": "active-high in KinCony's ESPHome YAML; COM/NO/NC"},
+  {"kind": "relay", "id": "relay_2", "name": "Relay 2", "gpio": 39, "restore_mode": "ALWAYS_OFF",
+   "electrical": {"range": "relay_250VAC_10A"}},
+  {"kind": "input", "id": "input_1", "name": "Input 1", "gpio": 16, "inverted": true,
+   "electrical": {"range": "dry_contact", "optocoupled": true}, "note": "optocoupled dry contact, active-low"},
+  {"kind": "input", "id": "input_2", "name": "Input 2", "gpio": 17, "inverted": true,
+   "electrical": {"range": "dry_contact", "optocoupled": true}},
+  {"kind": "onewire_port", "id": "ow_1", "name": "1-Wire 1 (TMP1)", "gpio": 18, "electrical": {"onboard_pullup": true},
+   "note": "pull-up on the board (KinCony's pin list)"},
+  {"kind": "onewire_port", "id": "ow_2", "name": "1-Wire 2 (TMP2)", "gpio": 8, "electrical": {"onboard_pullup": true},
+   "note": "pull-up on the board (KinCony's pin list)"}
+ ],
+ "onboard": [
+  {"chip": "24C02 EEPROM", "bus": "i2c_a", "address": "0x50"},
+  {"chip": "DS3231 RTC", "bus": "i2c_a", "address": "0x68", "note": "CR1220 backup battery socket"},
+  {"chip": "SSD1306 display", "bus": "i2c_a", "address": "0x3C"}
+ ],
+ "headers": [
+  {"name": "free GPIOs beside the module (no pull-ups on the board)", "gpios": [4, 5, 6, 38]}
+ ],
+ "reserved": [
+  {"gpio": 0, "why": "boot mode: S2 download button"},
+  {"gpio": 11, "why": "SD card CS (SD is not supported by the wizard)"},
+  {"gpio": 12, "why": "SD card MOSI"},
+  {"gpio": 13, "why": "SD card SCK"},
+  {"gpio": 14, "why": "SD card MISO"},
+  {"gpio": 21, "why": "SD card detect"},
+  {"gpio": 19, "why": "native USB D-"},
+  {"gpio": 20, "why": "native USB D+"}
+ ],
+ "notes": [
+  "The 1-Wire terminals are GPIO18 (TMP1) and GPIO8 (TMP2), with pull-ups on the board. GPIO4, 5, 6 and 38 are free pins without pull-ups: a DS18B20 on them needs its own 4.7 kΩ (or ESPHome's internal pull-up, which is too weak for long cables).",
+  "KinCony's ESPHome example reads GPIO4/5/6/38 as inputs with the internal pull-up, and GPIO8/18 as inverted inputs; the profile treats 8/18 as 1-Wire ports as the pin list names them.",
+  "The SD card (SPI on GPIO11–14, card detect 21) has no official ESPHome component: its pins are reserved.",
+  "No pin on this board is a strapping pin of the S3 (0, 3, 45, 46) except GPIO0 on the download button."
+ ],
+ "sources": [
+  {"what": "KinCony forum: KC868-A2v3 ESP32-S3 IO pins define", "url": "https://www.kincony.com/forum/showthread.php?tid=7958", "checked": "2026-10-11"},
+  {"what": "KinCony release post (specs)", "url": "https://www.kincony.com/?p=7456", "checked": "2026-10-11"},
+  {"what": "KinCony shop: KC868-A2v3 (specs, buttons, 1-Wire pull-ups)", "url": "https://shop.kincony.com/products/esp32-s3-2-channel-relay-module-kc868-a2v3", "checked": "2026-10-11"},
+  {"what": "devices.esphome.io: KinCony KC868-A2v3", "url": "https://devices.esphome.io/devices/kincony-kc868-a2v3/", "checked": "2026-10-11",
+   "conflict": "reads GPIO8 and GPIO18 as plain inverted inputs, where the pin list calls them the 1-Wire ports"},
+  {"what": "ESPHome Device Builder manifest", "url": "https://github.com/esphome/device-builder/blob/main/esphome_device_builder/definitions/boards/kincony_kc868_a2v3/manifest.yaml", "checked": "2026-10-11"}
+ ]
+}

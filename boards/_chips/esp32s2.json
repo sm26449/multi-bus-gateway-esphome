@@ -1,0 +1,682 @@
+{
+ "family": "esp32s2",
+ "generated_by": "scripts/gen_chips.py",
+ "sources": [
+  {
+   "what": "pin table",
+   "url": "https://raw.githubusercontent.com/esp-rs/esp-hal/f8ad3c38ad9e1db5be6efe4845a441f0d5b5638b/esp-metadata/devices/esp32s2/gpio.toml",
+   "licence": "MIT OR Apache-2.0 (esp-rs/esp-hal)"
+  },
+  {
+   "what": "notes",
+   "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s2/api-reference/peripherals/gpio.html"
+  }
+ ],
+ "pins": [
+  {
+   "gpio": 0,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "strapping"
+   ],
+   "warnings": [
+    "strapping pin: its level at reset selects the boot mode \u2014 a load that pulls it at power-on can stop the chip from booting, and it may toggle during boot"
+   ]
+  },
+  {
+   "gpio": 1,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH0",
+   "touch": "TOUCH1",
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 2,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH1",
+   "touch": "TOUCH2",
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 3,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH2",
+   "touch": "TOUCH3",
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 4,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH3",
+   "touch": "TOUCH4",
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 5,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH4",
+   "touch": "TOUCH5",
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 6,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH5",
+   "touch": "TOUCH6",
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 7,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH6",
+   "touch": "TOUCH7",
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 8,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH7",
+   "touch": "TOUCH8",
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 9,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH8",
+   "touch": "TOUCH9",
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 10,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH9",
+   "touch": "TOUCH10",
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 11,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH0",
+   "touch": "TOUCH11",
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: reads can fail while Wi-Fi is busy \u2014 prefer ADC1"
+   ]
+  },
+  {
+   "gpio": 12,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH1",
+   "touch": "TOUCH12",
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: reads can fail while Wi-Fi is busy \u2014 prefer ADC1"
+   ]
+  },
+  {
+   "gpio": 13,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH2",
+   "touch": "TOUCH13",
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: reads can fail while Wi-Fi is busy \u2014 prefer ADC1"
+   ]
+  },
+  {
+   "gpio": 14,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH3",
+   "touch": "TOUCH14",
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: reads can fail while Wi-Fi is busy \u2014 prefer ADC1"
+   ]
+  },
+  {
+   "gpio": 15,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH4",
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: reads can fail while Wi-Fi is busy \u2014 prefer ADC1"
+   ]
+  },
+  {
+   "gpio": 16,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH5",
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: reads can fail while Wi-Fi is busy \u2014 prefer ADC1"
+   ]
+  },
+  {
+   "gpio": 17,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH6",
+   "touch": null,
+   "dac": "DAC1",
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: reads can fail while Wi-Fi is busy \u2014 prefer ADC1"
+   ]
+  },
+  {
+   "gpio": 18,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH7",
+   "touch": null,
+   "dac": "DAC2",
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: reads can fail while Wi-Fi is busy \u2014 prefer ADC1"
+   ]
+  },
+  {
+   "gpio": 19,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH8",
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: reads can fail while Wi-Fi is busy \u2014 prefer ADC1",
+    "native USB D-"
+   ]
+  },
+  {
+   "gpio": 20,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH9",
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: reads can fail while Wi-Fi is busy \u2014 prefer ADC1",
+    "native USB D+"
+   ]
+  },
+  {
+   "gpio": 21,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 26,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_psram"
+   ],
+   "warnings": [
+    "wired to the PSRAM on modules that have it (e.g. WROVER, \u2026R2/R8): free only on modules without PSRAM"
+   ]
+  },
+  {
+   "gpio": 27,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash",
+    "spi_psram"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable",
+    "wired to the PSRAM on modules that have it (e.g. WROVER, \u2026R2/R8): free only on modules without PSRAM"
+   ]
+  },
+  {
+   "gpio": 28,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash",
+    "spi_psram"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable",
+    "wired to the PSRAM on modules that have it (e.g. WROVER, \u2026R2/R8): free only on modules without PSRAM"
+   ]
+  },
+  {
+   "gpio": 29,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable"
+   ]
+  },
+  {
+   "gpio": 30,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash",
+    "spi_psram"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable",
+    "wired to the PSRAM on modules that have it (e.g. WROVER, \u2026R2/R8): free only on modules without PSRAM"
+   ]
+  },
+  {
+   "gpio": 31,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash",
+    "spi_psram"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable",
+    "wired to the PSRAM on modules that have it (e.g. WROVER, \u2026R2/R8): free only on modules without PSRAM"
+   ]
+  },
+  {
+   "gpio": 32,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash",
+    "spi_psram"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable",
+    "wired to the PSRAM on modules that have it (e.g. WROVER, \u2026R2/R8): free only on modules without PSRAM"
+   ]
+  },
+  {
+   "gpio": 33,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "octal_flash",
+    "octal_psram"
+   ],
+   "warnings": [
+    "wired to octal flash on modules that have it (\u2026N16R8 and similar): free only on quad-flash modules",
+    "wired to octal PSRAM on modules that have it (\u2026R8): free only on modules without octal PSRAM"
+   ]
+  },
+  {
+   "gpio": 34,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "octal_flash",
+    "octal_psram"
+   ],
+   "warnings": [
+    "wired to octal flash on modules that have it (\u2026N16R8 and similar): free only on quad-flash modules",
+    "wired to octal PSRAM on modules that have it (\u2026R8): free only on modules without octal PSRAM"
+   ]
+  },
+  {
+   "gpio": 35,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "octal_flash",
+    "octal_psram"
+   ],
+   "warnings": [
+    "wired to octal flash on modules that have it (\u2026N16R8 and similar): free only on quad-flash modules",
+    "wired to octal PSRAM on modules that have it (\u2026R8): free only on modules without octal PSRAM"
+   ]
+  },
+  {
+   "gpio": 36,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "octal_flash",
+    "octal_psram"
+   ],
+   "warnings": [
+    "wired to octal flash on modules that have it (\u2026N16R8 and similar): free only on quad-flash modules",
+    "wired to octal PSRAM on modules that have it (\u2026R8): free only on modules without octal PSRAM"
+   ]
+  },
+  {
+   "gpio": 37,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "octal_flash",
+    "octal_psram"
+   ],
+   "warnings": [
+    "wired to octal flash on modules that have it (\u2026N16R8 and similar): free only on quad-flash modules",
+    "wired to octal PSRAM on modules that have it (\u2026R8): free only on modules without octal PSRAM"
+   ]
+  },
+  {
+   "gpio": 38,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 39,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 40,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 41,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 42,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 43,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "UART0 TX: the boot log uses it"
+   ]
+  },
+  {
+   "gpio": 44,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "UART0 RX"
+   ]
+  },
+  {
+   "gpio": 45,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "strapping"
+   ],
+   "warnings": [
+    "strapping pin: its level at reset selects the boot mode \u2014 a load that pulls it at power-on can stop the chip from booting, and it may toggle during boot"
+   ]
+  },
+  {
+   "gpio": 46,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "strapping"
+   ],
+   "warnings": [
+    "strapping pin: its level at reset selects the boot mode \u2014 a load that pulls it at power-on can stop the chip from booting, and it may toggle during boot"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+  "schema_version": 2,
+  "id": "lilygo_t_relay_esp32",
+  "version": "1.0.1",
+  "name": "LilyGO T-Relay ESP32 (4 relays)",
+  "vendor": "LilyGO",
+  "licence": "CC-BY-4.0",
+  "family": "esp32",
+  "board": "esp32dev",
+  "flash": "4MB",
+  "module": "ESP32-WROVER-E",
+  "psram": true,
+  "revision": "T-Relay 5V 4 Channel (ESP32), schematic 2021-07-23",
+  "identify": "four relays K1–K4 and no USB-serial chip (the USB-C port is for the T-U2T adapter); the 8-relay board is its own profile (lilygo_t_relay8_esp32), the T-Relay-S3 another chip. Module: boards from 2021 have an ESP32-WROVER-B (chip ESP32-D0WD); later ones an ESP32-WROVER-E (chip ESP32-D0WD-V3, which esptool and Connect & identify report); both 4 MB flash with PSRAM, configured the same",
+  "usb": "external",
+  "network": "wifi",
+  "programming": "no USB-serial chip on the board: the USB-C port carries UART0, GPIO0 and EN for LilyGO's T-U2T adapter (or any 3.3 V USB-serial adapter with auto-reset)",
+  "power": "DC_IN through an MP1593 buck to 5 V (relays) and an RT9080 to 3.3 V; or 5 V from the USB-C port",
+  "fixed": [
+    {
+      "kind": "relay",
+      "id": "relay_1",
+      "name": "Relay 1",
+      "gpio": 21,
+      "restore_mode": "ALWAYS_OFF",
+      "note": "K1 → P1 (NO/COM/NC); through a PC817 optocoupler and an S8050, active-high"
+    },
+    {
+      "kind": "relay",
+      "id": "relay_2",
+      "name": "Relay 2",
+      "gpio": 19,
+      "restore_mode": "ALWAYS_OFF",
+      "note": "K2 → P2"
+    },
+    {
+      "kind": "relay",
+      "id": "relay_3",
+      "name": "Relay 3",
+      "gpio": 18,
+      "restore_mode": "ALWAYS_OFF",
+      "note": "K3 → P3"
+    },
+    {
+      "kind": "relay",
+      "id": "relay_4",
+      "name": "Relay 4",
+      "gpio": 5,
+      "restore_mode": "ALWAYS_OFF",
+      "note": "K4 → P4. GPIO5 is a strapping pin and toggles at reset: the relay may click once at power-on — never wire it to a load that must not pulse"
+    },
+    {
+      "kind": "status_led",
+      "id": "status_led",
+      "name": "Status LED (red)",
+      "gpio": 25,
+      "inverted": true,
+      "note": "LED5 from 3.3 V through 2 kΩ to GPIO25: lit when the pin is LOW"
+    }
+  ],
+  "headers": [
+    {
+      "name": "P5 (2×11, 2.54 mm)",
+      "gpios": [
+        2,
+        4,
+        12,
+        13,
+        14,
+        15,
+        22,
+        23,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        36,
+        39
+      ]
+    }
+  ],
+  "reserved": [
+    {
+      "gpio": 0,
+      "why": "boot mode, wired to the USB-C programming port (DTR auto-reset)"
+    },
+    {
+      "gpio": 1,
+      "why": "UART0 TX, on the USB-C programming port"
+    },
+    {
+      "gpio": 3,
+      "why": "UART0 RX, on the USB-C programming port"
+    },
+    {
+      "gpio": 16,
+      "why": "not connected (the WROVER's PSRAM)"
+    },
+    {
+      "gpio": 17,
+      "why": "not connected (the WROVER's PSRAM)"
+    }
+  ],
+  "notes": [
+    "S1 is the reset (EN) button; there is no user button.",
+    "GPIO12 (on P5) selects the flash voltage at reset: pulled HIGH at power-on, a WROVER (3.3 V flash) does not boot. Keep it free of pull-ups.",
+    "The relays switch on 5 V; their contacts are on P1–P4 (3-pin headers, NO/COM/NC). Check the relay rating against the load."
+  ],
+  "sources": [
+    {
+      "what": "schematic (rev. 2021-07-23)",
+      "url": "https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay/blob/main/Schematic/T_Relay4_ESP32.pdf",
+      "checked": "2026-10-10"
+    },
+    {
+      "what": "LilyGO's ESPHome example (relay pins)",
+      "url": "https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay/blob/main/ESPHome/T-Relay-4-ESP32.yaml",
+      "checked": "2026-10-10"
+    },
+    {
+      "what": "LilyGO's Arduino example (RELAY_PIN_1..4, LED_PIN 25)",
+      "url": "https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay/blob/main/examples/T-Relay-4-ESP32/InteractiveWebServer/InteractiveWebServer.ino",
+      "checked": "2026-10-10"
+    },
+    {
+      "what": "a T-Relay in hand (2026-10): Connect & identify reports ESP32-D0WD-V3 revision 3, i.e. an ESP32-WROVER-E",
+      "url": "https://documentation.espressif.com/esp32-wrover-e_esp32-wrover-ie_datasheet_en.pdf",
+      "checked": "2026-10-11",
+      "conflict": "the 2021 schematic shows an ESP32-WROVER-B"
+    }
+  ]
+}

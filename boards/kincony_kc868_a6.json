@@ -1,0 +1,399 @@
+{
+ "schema_version": 2,
+ "version": "1.0.0",
+ "vendor": "KinCony",
+ "licence": "CC-BY-4.0",
+ "id": "kincony_kc868_a6",
+ "name": "KinCony KC868-A6 (v1, ESP32)",
+ "family": "esp32",
+ "board": "esp32dev",
+ "flash": "4MB",
+ "module": "ESP32-WROOM-32",
+ "psram": false,
+ "revision": "v1 (ESP32)",
+ "identify": "an ESP32-WROOM-32 module, a CH340C USB chip and two DAC terminals driven by an LM258; the A6v3 has an ESP32-S3-WROOM-1 module, native USB and a GP8403 DAC (its own profile)",
+ "usb": "ch340",
+ "network": "wifi",
+ "programming": "USB-C through a CH340C; hold S2 (download, GPIO0) while applying the 12 V supply, then flash",
+ "power": "12 V DC (12VIN); the relays are 12 V coils driven by a ULN2003A",
+ "buses": [
+  {
+   "id": "i2c_a",
+   "type": "i2c",
+   "sda": 4,
+   "scl": 15,
+   "frequency": "100kHz",
+   "note": "GPIO15 is a strapping pin; KinCony's and ESPHome's YAML set ignore_strapping_warning on it. Brought out on header P3 (GND, 3V, SCL, SDA)"
+  },
+  {
+   "id": "rs485",
+   "type": "uart",
+   "label": "RS485",
+   "tx": 27,
+   "rx": 14,
+   "transceiver": "MAX13487EESA (auto-direction)",
+   "termination": "120 Ω (R54) fitted on the board",
+   "note": "RX passes through a 74LVC1G125 buffer to GPIO14"
+  },
+  {
+   "id": "rs232",
+   "type": "uart",
+   "label": "RS232 (DB9)",
+   "tx": 17,
+   "rx": 16,
+   "transceiver": "MAX3232-type (T1IN = GPIO17, R1OUT = GPIO16)",
+   "note": "the schematic settles the direction: GPIO17 → T1IN (ESP TX), R1OUT → GPIO16 (ESP RX)"
+  },
+  {
+   "id": "spi_socket",
+   "type": "spi",
+   "label": "LoRa / nRF24L01 socket",
+   "clk": 18,
+   "mosi": 23,
+   "miso": 19,
+   "cs": 5,
+   "note": "for a plug-in SX1278 LoRa or nRF24L01 module; GPIO5 (CS) is a strapping pin"
+  }
+ ],
+ "expanders": [
+  {
+   "id": "pcf_out",
+   "chip": "pcf8574",
+   "bus": "i2c_a",
+   "address": "0x24",
+   "note": "relays 1–6 on P0–P5, through a 74HCT14 and a ULN2003A"
+  },
+  {
+   "id": "pcf_in",
+   "chip": "pcf8574",
+   "bus": "i2c_a",
+   "address": "0x22",
+   "note": "inputs 1–6 on P0–P5, from EL357 optocouplers"
+  }
+ ],
+ "fixed": [
+  {
+   "kind": "relay",
+   "id": "relay_1",
+   "name": "Relay 1",
+   "expander": "pcf_out",
+   "pin": 0,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "relay_250VAC_10A"
+   }
+  },
+  {
+   "kind": "relay",
+   "id": "relay_2",
+   "name": "Relay 2",
+   "expander": "pcf_out",
+   "pin": 1,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "relay_250VAC_10A"
+   }
+  },
+  {
+   "kind": "relay",
+   "id": "relay_3",
+   "name": "Relay 3",
+   "expander": "pcf_out",
+   "pin": 2,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "relay_250VAC_10A"
+   }
+  },
+  {
+   "kind": "relay",
+   "id": "relay_4",
+   "name": "Relay 4",
+   "expander": "pcf_out",
+   "pin": 3,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "relay_250VAC_10A"
+   }
+  },
+  {
+   "kind": "relay",
+   "id": "relay_5",
+   "name": "Relay 5",
+   "expander": "pcf_out",
+   "pin": 4,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "relay_250VAC_10A"
+   }
+  },
+  {
+   "kind": "relay",
+   "id": "relay_6",
+   "name": "Relay 6",
+   "expander": "pcf_out",
+   "pin": 5,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "relay_250VAC_10A"
+   }
+  },
+  {
+   "kind": "input",
+   "id": "input_1",
+   "name": "Input 1",
+   "expander": "pcf_in",
+   "pin": 0,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   }
+  },
+  {
+   "kind": "input",
+   "id": "input_2",
+   "name": "Input 2",
+   "expander": "pcf_in",
+   "pin": 1,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   }
+  },
+  {
+   "kind": "input",
+   "id": "input_3",
+   "name": "Input 3",
+   "expander": "pcf_in",
+   "pin": 2,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   }
+  },
+  {
+   "kind": "input",
+   "id": "input_4",
+   "name": "Input 4",
+   "expander": "pcf_in",
+   "pin": 3,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   }
+  },
+  {
+   "kind": "input",
+   "id": "input_5",
+   "name": "Input 5",
+   "expander": "pcf_in",
+   "pin": 4,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   }
+  },
+  {
+   "kind": "input",
+   "id": "input_6",
+   "name": "Input 6",
+   "expander": "pcf_in",
+   "pin": 5,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   }
+  },
+  {
+   "kind": "analog_in",
+   "id": "a1",
+   "name": "A1",
+   "gpio": 36,
+   "electrical": {
+    "range": "0-5V",
+    "scale": {
+     "multiply": 1.51,
+     "unit": "V"
+    }
+   },
+   "note": "5.1 kΩ / 10 kΩ divider (R15/R20) and an LM324 follower: the pin sees 0.662 × the terminal; above ≈4.7 V the ESP32 ADC saturates"
+  },
+  {
+   "kind": "analog_in",
+   "id": "a2",
+   "name": "A2",
+   "gpio": 39,
+   "electrical": {
+    "range": "0-5V",
+    "scale": {
+     "multiply": 1.51,
+     "unit": "V"
+    }
+   },
+   "note": "R16/R21 divider, same stage as A1"
+  },
+  {
+   "kind": "analog_in",
+   "id": "a3",
+   "name": "A3",
+   "gpio": 34,
+   "electrical": {
+    "range": "0-5V",
+    "scale": {
+     "multiply": 1.51,
+     "unit": "V"
+    }
+   },
+   "note": "R33/R36 divider, same stage as A1"
+  },
+  {
+   "kind": "analog_in",
+   "id": "a4",
+   "name": "A4",
+   "gpio": 35,
+   "electrical": {
+    "range": "0-5V",
+    "scale": {
+     "multiply": 1.51,
+     "unit": "V"
+    }
+   },
+   "note": "R34/R37 divider, same stage as A1"
+  },
+  {
+   "kind": "dac",
+   "id": "da1",
+   "name": "DAC 1",
+   "gpio": 26,
+   "electrical": {
+    "range": "0-10V"
+   },
+   "note": "ESP32 DAC → LM258 non-inverting stage (gain 1 + 10k/4.7k ≈ 3.1): 3.3 V on the pin ≈ 10 V on DAOU1"
+  },
+  {
+   "kind": "dac",
+   "id": "da2",
+   "name": "DAC 2",
+   "gpio": 25,
+   "electrical": {
+    "range": "0-10V"
+   },
+   "note": "same stage as DAC 1, on DAOU2"
+  },
+  {
+   "kind": "onewire_port",
+   "id": "ow_1",
+   "name": "1-Wire 1 (IO-1)",
+   "gpio": 32,
+   "electrical": {
+    "onboard_pullup": true
+   }
+  },
+  {
+   "kind": "onewire_port",
+   "id": "ow_2",
+   "name": "1-Wire 2 (IO-2)",
+   "gpio": 33,
+   "electrical": {
+    "onboard_pullup": true
+   }
+  }
+ ],
+ "onboard": [
+  {
+   "chip": "DS1307 (RTC)",
+   "bus": "i2c_a",
+   "address": "0x68",
+   "note": "battery socket on the board; a forum user found one unit where it did not answer"
+  },
+  {
+   "chip": "SSD1306 display header",
+   "bus": "i2c_a",
+   "address": "0x3C",
+   "note": "when a display is fitted"
+  }
+ ],
+ "headers": [
+  {
+   "name": "P17 expansion serial (GND, 3V, IO12, IO13)",
+   "gpios": [
+    12,
+    13
+   ]
+  }
+ ],
+ "reserved": [
+  {
+   "gpio": 0,
+   "why": "boot mode: S2 (download) button and the CH340C auto-reset"
+  },
+  {
+   "gpio": 1,
+   "why": "UART0 TX to the CH340C (programming and log)"
+  },
+  {
+   "gpio": 3,
+   "why": "UART0 RX from the CH340C"
+  },
+  {
+   "gpio": 21,
+   "why": "SPI socket: LoRa SX1278 RST"
+  },
+  {
+   "gpio": 2,
+   "why": "SPI socket: LoRa DIO0 (strapping pin)"
+  },
+  {
+   "gpio": 22,
+   "why": "SPI socket: nRF24L01 CE"
+  }
+ ],
+ "notes": [
+  "The relays and inputs are on PCF8574 expanders and are active-low (inverted), as KinCony's own YAML has them.",
+  "The inputs are dry contacts: the optocoupler is fed from 12 V through 2 kΩ; close the terminal to GND to switch it.",
+  "P17 (IO12, IO13) is KinCony's 'extend serial port, define by yourself'. GPIO12 is the flash-voltage strap: the board pulls it down with 10 kΩ (R49); never pull it high at power-on.",
+  "The DS18B20 terminals (IO-1, IO-2) have 4.7 kΩ pull-ups to 3.3 V and 100 Ω series resistors on the board.",
+  "The relays are rated 250 VAC / 10 A on the product photos; check the relay marking against the load."
+ ],
+ "sources": [
+  {
+   "what": "KinCony schematic (KC868-A6, one sheet): every pin, the analog dividers, the DAC stage, RS232 direction, 1-Wire pull-ups",
+   "url": "https://www.kincony.com/download/KC868-A6-schematic.pdf",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "KinCony forum: KC868-A6 ESP32 I/O pin define",
+   "url": "https://www.kincony.com/forum/printthread.php?tid=1962",
+   "checked": "2026-10-11",
+   "conflict": "a quoted copy in the same thread gives LoRa RST 14 / DIO0 21; the admin's post and the schematic say RST 21, DIO0 2"
+  },
+  {
+   "what": "KinCony forum: KC868-A6 DS1307 (I2C scan 0x22, 0x24, 0x3C)",
+   "url": "https://www.kincony.com/forum/printthread.php?tid=2358",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "KinCony product page",
+   "url": "https://www.kincony.com/esp32-6-channel-relay-module-kc868-a6.html",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "devices.esphome.io",
+   "url": "https://devices.esphome.io/devices/KinCony-KC868-A6",
+   "checked": "2026-10-11",
+   "conflict": "its pin table calls GPIO17 RS232 RX and GPIO16 RS232 TX; its own YAML (tx 17, rx 16), the forum and the schematic say the opposite"
+  }
+ ]
+}

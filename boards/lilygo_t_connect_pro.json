@@ -1,0 +1,205 @@
+{
+ "schema_version": 2,
+ "id": "lilygo_t_connect_pro",
+ "version": "1.0.0",
+ "name": "LilyGO T-Connect Pro (W5500, RS485/RS232/CAN, relay)",
+ "vendor": "LilyGO",
+ "licence": "CC-BY-4.0",
+ "family": "esp32s3",
+ "board": "esp32-s3-devkitc-1",
+ "flash": "16MB",
+ "module": "ESP32-S3-WROOM-1-N16R8",
+ "psram": true,
+ "psram_mode": "octal",
+ "revision": "T-Connect Pro V1.0 / V1.1 (same main and module boards; the top board varies)",
+ "identify": "three stacked boards with an RJ45 (W5500) and three module slots. V1.0 carries an HPD16A (SX1262) LoRa module, V1.1 an SX1276 module (firmware names say V1.1 + sx1276). The top board is one of: LCD + touch (factory Original_Test), no screen (4× WS2812 + keys A/B; presumably the shop's 'T-Connect Pro Lite'), or no LoRa with SD + PCF8563 RTC. This profile covers what is common and reserves every pin any variant uses",
+ "usb": "native",
+ "network": "wifi+ethernet",
+ "ethernet": {
+  "type": "W5500",
+  "clk_pin": "GPIO12",
+  "mosi_pin": "GPIO11",
+  "miso_pin": "GPIO13",
+  "cs_pin": "GPIO10",
+  "interrupt_pin": "GPIO9",
+  "reset_pin": "GPIO48"
+ },
+ "programming": "USB-C on the chip's own USB (GPIO19/20); hold BOOT (GPIO0) while pressing RST if the upload does not start",
+ "power": "2-pin terminal through an SS34 diode into an SY8303 buck to 5 V (the net is named +24V, with a 36 V TVS and 50 V input caps; LilyGO states no input range), or USB-C VBUS; an SY8089 makes the 3.3 V. Not PoE: never feed power through the Ethernet port",
+ "buses": [
+  {
+   "id": "rs485_1",
+   "type": "uart",
+   "label": "RS485_1",
+   "tx": 4,
+   "rx": 5,
+   "transceiver": "Mornsun TD501D485H-A (isolated, auto-direction)",
+   "exclusive_group": "slot_c",
+   "note": "slot C (nets 485C_*), through a 2-bit level translator to the module's 5 V side; the same slot takes the RS232 module instead"
+  },
+  {
+   "id": "rs232_1",
+   "type": "uart",
+   "label": "RS232",
+   "tx": 4,
+   "rx": 5,
+   "transceiver": "Mornsun TD501D232H (isolated)",
+   "exclusive_group": "slot_c",
+   "note": "only if the RS232 module is fitted in slot C instead of RS485_1, through a 2-bit level translator to the module's 5 V side"
+  },
+  {
+   "id": "rs485_2",
+   "type": "uart",
+   "label": "RS485_2",
+   "tx": 17,
+   "rx": 18,
+   "transceiver": "Mornsun TD501D485H-A (isolated, auto-direction)",
+   "note": "slot B (nets 485B_*), through a 2-bit level translator to the module's 5 V side"
+  },
+  {
+   "id": "can",
+   "type": "can",
+   "label": "CAN",
+   "driver": "esp32_can",
+   "tx": 6,
+   "rx": 7,
+   "transceiver": "Mornsun TD501MCANFD (isolated)",
+   "note": "slot A (nets 485A_*), through a 2-bit level translator to the module's 5 V side"
+  }
+ ],
+ "fixed": [
+  {
+   "kind": "relay",
+   "id": "relay_1",
+   "name": "Relay 1",
+   "gpio": 8,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "note": "active-LOW: VCC_5V → 1 kΩ → PC817C LED → indicator LED1 → GPIO8, so the pin sinks to switch it on; the PC817 drives an S8050 and the relay coil on an isolated 5 V (DC-DC). Contacts on P1 (3 pins, NO/COM/NC). LilyGO's code writes HIGH at setup to keep it off"
+  }
+ ],
+ "reserved": [
+  {
+   "gpio": 0,
+   "why": "BOOT button (10 kΩ pull-up)"
+  },
+  {
+   "gpio": 3,
+   "why": "top board: touch INT (screen variants) or WS2812 #2 (no-screen variant). Strapping pin: the schematic wants it floating at reset"
+  },
+  {
+   "gpio": 14,
+   "why": "LoRa CS (SX1262 on V1.0, SX1276 on V1.1), or PCF8563 INT on the SD + RTC variant"
+  },
+  {
+   "gpio": 21,
+   "why": "LCD CS (screen variants) or WS2812 #3 (no-screen variant)"
+  },
+  {
+   "gpio": 38,
+   "why": "LoRa BUSY/DIO, or the PCF8563's I2C SCL on the SD + RTC variant"
+  },
+  {
+   "gpio": 39,
+   "why": "touch I2C SDA (screen variants) or key A (no-screen variant)"
+  },
+  {
+   "gpio": 40,
+   "why": "touch I2C SCL (screen variants) or key B (no-screen variant)"
+  },
+  {
+   "gpio": 41,
+   "why": "LCD DC (screen variants) or WS2812 #4 (no-screen variant)"
+  },
+  {
+   "gpio": 42,
+   "why": "LoRa RST, or the PCF8563's I2C SDA on the SD + RTC variant"
+  },
+  {
+   "gpio": 45,
+   "why": "LoRa DIO1/INT, or SD card CS on the SD + RTC variant. Strapping pin: must be low at reset"
+  },
+  {
+   "gpio": 46,
+   "why": "LCD backlight enable (screen variants) or WS2812 #1 (no-screen variant). Strapping pin: must be low at reset"
+  },
+  {
+   "gpio": 47,
+   "why": "touch RST (screen variants)"
+  },
+  {
+   "gpio": 19,
+   "why": "native USB D− (the USB-C port)"
+  },
+  {
+   "gpio": 20,
+   "why": "native USB D+ (the USB-C port)"
+  },
+  {
+   "gpio": 43,
+   "why": "UART0 TX on the 4-pin CNC1 'Uart' connector"
+  },
+  {
+   "gpio": 44,
+   "why": "UART0 RX on the 4-pin CNC1 'Uart' connector"
+  }
+ ],
+ "headers": [
+  {
+   "name": "CNC2 (4-pin: GND, 3.3 V, IO16, IO15)",
+   "gpios": [
+    15,
+    16
+   ]
+  },
+  {
+   "name": "CNC3 (4-pin: GND, 3.3 V, IO2, IO1)",
+   "gpios": [
+    1,
+    2
+   ]
+  }
+ ],
+ "notes": [
+  "RS485_1 and RS232 are one module slot (IO4/5): either the RS485 or the RS232 module is fitted. LilyGO's README lists RS485 only on IO17/18 and RS232 on IO4/5, while pin_config.h and the RS485 examples drive RS485 on both IO4/5 and IO17/18: check which module your slot C carries.",
+  "The W5500 shares its SPI bus (SCLK 12, MOSI 11, MISO 13) with the LCD, the LoRa radio and the SD card. The profile only uses it for Ethernet; driving the display or LoRa beside it from ESPHome is untested.",
+  "The relay is active-LOW (inverted in this profile). It is isolated from the logic side by the PC817 and its own DC-DC; its contact rating is not documented.",
+  "The RS485 modules turn the line around by themselves (no DE pin). The relay, CAN and RS485/RS232 slots are isolated, each with its own ground (DGND/SGND).",
+  "Top-board pins (3, 14, 21, 38–42, 45–47) are reserved because they differ per variant; on a board you know, they can be freed by duplicating this profile. GPIO3, 45 and 46 are strapping pins (the schematic notes: IO0 = 1, IO3 floating, IO45 = 0, IO46 = 0)."
+ ],
+ "sources": [
+  {
+   "what": "LilyGO repo: pin_config.h (W5500, RS485_1 4/5, RS485_2 17/18, RS232 4/5, CAN 6/7, RELAY_1 8, per-variant screen/LoRa/WS2812/SD/RTC pins)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-Connect-Pro/blob/main/libraries/private_library/pin_config.h",
+   "checked": "2026-10-11",
+   "conflict": "it puts RS485_1 and RS232 on the same IO4/5; the README lists RS485 only on IO17/18"
+  },
+  {
+   "what": "schematic V1.0 (ESP32-S3-WROOM-1-N16R8, slots A/B/C, relay driver, W5500, CNC1–3, SY8303, strap notes, HPD16A)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-Connect-Pro/blob/main/project/T-Connect-Pro_V1.0.pdf",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "schematic v1.1 (same nets; LoRa is an SX1276 module)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-Connect-Pro/blob/main/project/T-Connect-Pro_v1.1.pdf",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "README (pin overview, modules TD501D485H-A / TD501D232H / TD501MCANFD, not PoE)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-Connect-Pro/blob/main/README.md",
+   "checked": "2026-10-11",
+   "conflict": "RS485 pins listed only as IO17/18, IO4/5 only as RS232"
+  },
+  {
+   "what": "examples Relay.ino, Ethernet_Relay.ino (RELAY_1 written HIGH at setup = off), RS485.ino (both 4/5 and 17/18 as RS485), CAN.ino",
+   "url": "https://github.com/Xinyuan-LilyGO/T-Connect-Pro/blob/main/examples",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "LilyGO shop page (16 MB flash, 8 MB PSRAM, relay, touch, DC input; sold as T-Connect Pro and T-Connect Pro Lite; no supply range)",
+   "url": "https://lilygo.cc/products/t-connect-pro",
+   "checked": "2026-10-11",
+   "conflict": "it and the README name the chip ESP32-S3-R8; the schematic draws an ESP32-S3-WROOM-1-N16R8 module (same flash/PSRAM, so the profile is the same)"
+  }
+ ]
+}

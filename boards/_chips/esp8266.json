@@ -1,0 +1,300 @@
+{
+ "family": "esp8266",
+ "generated_by": "scripts/gen_chips.py",
+ "sources": [
+  {
+   "what": "pin table and notes",
+   "url": "Espressif ESP8266EX datasheet; ESPHome esphome/components/esp8266/gpio.py",
+   "licence": "facts (datasheet)"
+  }
+ ],
+ "pins": [
+  {
+   "gpio": 0,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "strapping"
+   ],
+   "warnings": [
+    "strapping pin: its level at reset selects the boot mode \u2014 a load that pulls it at power-on can stop the chip from booting, and it may toggle during boot",
+    "pulled low at reset = flashing mode; the BOOT/FLASH button"
+   ]
+  },
+  {
+   "gpio": 1,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "UART0 TX: the boot log and USB-serial flashing use it"
+   ]
+  },
+  {
+   "gpio": 2,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "strapping"
+   ],
+   "warnings": [
+    "strapping pin: its level at reset selects the boot mode \u2014 a load that pulls it at power-on can stop the chip from booting, and it may toggle during boot",
+    "must be high at boot; the on-module LED on many boards"
+   ]
+  },
+  {
+   "gpio": 3,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "UART0 RX: USB-serial flashing uses it"
+   ]
+  },
+  {
+   "gpio": 4,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 5,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 6,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable"
+   ]
+  },
+  {
+   "gpio": 7,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable"
+   ]
+  },
+  {
+   "gpio": 8,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable"
+   ]
+  },
+  {
+   "gpio": 9,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable"
+   ]
+  },
+  {
+   "gpio": 10,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable"
+   ]
+  },
+  {
+   "gpio": 11,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable"
+   ]
+  },
+  {
+   "gpio": 12,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 13,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 14,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 15,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "interrupt": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "strapping"
+   ],
+   "warnings": [
+    "strapping pin: its level at reset selects the boot mode \u2014 a load that pulls it at power-on can stop the chip from booting, and it may toggle during boot",
+    "must be low at boot (a pull-down on most boards)"
+   ]
+  },
+  {
+   "gpio": 16,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": false,
+   "interrupt": false,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "no PWM, no interrupts (pulse counters will not work); deep-sleep wake (wire to RST)"
+   ]
+  }
+ ],
+ "analog": {
+  "pin": "A0",
+  "note": "the only ADC: 0\u20131.0 V on the bare chip (many boards divide 3.3 V down to it)"
+ }
+}

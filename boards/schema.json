@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sm26449/multi-bus-gateway-esphome/boards/schema.json",
+  "title": "Board profile",
+  "description": "What a board wires around its ESP: its network, its buses and I/O expanders, the IO it wires itself (on GPIOs or on expander pins), the pins it brings out, and what to know before wiring it. Pin capabilities come from boards/_chips/<family>.json; a profile only says what the board adds or takes away. Schema version 2 (2026-10-11); every version-1 profile is a valid version-2 profile. See docs/board-profiles.md.",
+  "type": "object",
+  "required": ["id", "name", "family", "board", "sources"],
+  "additionalProperties": false,
+  "$defs": {
+    "gpio": {"type": "integer", "minimum": 0, "maximum": 54},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$"},
+    "electrical": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "what the board puts between the pin and the terminal",
+      "properties": {
+        "range": {"enum": ["dry_contact", "0-3.3V", "0-5V", "0-10V", "4-20mA", "0-20mA", "mosfet_12_24V",
+                           "relay_250VAC_10A", "relay_250VAC_5A", "ssr", "ntc", "other"]},
+        "optocoupled": {"type": "boolean"},
+        "onboard_pullup": {"type": "boolean", "description": "a 1-Wire port or input with its pull-up on the board"},
+        "scale": {
+          "type": "object", "additionalProperties": false,
+          "description": "turns the pin's reading into the terminal's quantity (the board knows its divider, not the user)",
+          "properties": {
+            "multiply": {"type": "number"},
+            "offset": {"type": "number"},
+            "calibrate_linear": {"type": "array", "items": {"type": "string", "pattern": "^-?[0-9.]+ -> -?[0-9.]+$"}, "minItems": 2},
+            "unit": {"type": "string"}
+          }
+        },
+        "note": {"type": "string"}
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {"enum": [1, 2], "default": 1},
+    "id": {"type": "string", "pattern": "^[a-z0-9_]{3,48}$", "description": "the file name without .json"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$", "description": "the profile's own version (semver): raise it when a fact changes"},
+    "name": {"type": "string", "maxLength": 80},
+    "vendor": {"type": "string"},
+    "author": {"type": "string"},
+    "licence": {"type": "string", "description": "for sharing, e.g. CC-BY-4.0 or CC0-1.0"},
+    "family": {"enum": ["esp32", "esp32s2", "esp32s3", "esp32c3", "esp32c6", "esp8266"]},
+    "board": {"type": "string", "description": "the ESPHome/PlatformIO board id"},
+    "flash": {"type": "string", "pattern": "^[0-9]+MB$"},
+    "flash_mode": {"enum": ["qio", "qout", "dio", "dout"]},
+    "module": {"type": "string", "description": "the module on the board, e.g. ESP32-WROVER-B"},
+    "psram": {"type": "boolean", "description": "true: the pins the chip data marks spi_psram are taken"},
+    "psram_mode": {"enum": ["quad", "octal"], "default": "quad", "description": "octal: an ESP32-S3 …R8 module, whose PSRAM also takes the pins marked octal_psram (GPIO33–37)"},
+    "revision": {"type": "string", "description": "which hardware revision this describes, e.g. 'v1 (ESP32)'"},
+    "identify": {"type": "string", "description": "how to tell this revision or variant from the others"},
+    "usb": {"enum": ["native", "ch340", "cp210x", "ch9102", "ftdi", "external"], "description": "how a computer reaches it for the first flash"},
+    "network": {
+      "enum": ["wifi", "ethernet", "wifi+ethernet"], "default": "wifi",
+      "description": "how the node reaches the network: Wi-Fi (set up over Improv or the setup hotspot), the board's Ethernet only, or Ethernet first with Wi-Fi as backup and setup (ESPHome 2026.8+)"
+    },
+    "ethernet": {
+      "type": "object", "required": ["type"], "additionalProperties": true,
+      "description": "the board's Ethernet, in ESPHome's own `ethernet:` keys (type W5500 / LAN8720 …, its pins, clk {pin, mode}, phy_addr …); passed to the configuration as written. Its pins are reserved",
+      "properties": {"type": {"type": "string"}}
+    },
+    "programming": {"type": "string", "description": "how firmware gets onto it the first time (USB-serial chip, an adapter, the BOOT button…)"},
+    "power": {"type": "string"},
+    "buses": {
+      "type": "array",
+      "description": "the board's buses: I2C to its expanders and on-board chips, UARTs to its transceivers (RS485, RS232, GSM), SPI, CAN. Their pins are reserved",
+      "items": {
+        "type": "object", "required": ["id", "type"], "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "type": {"enum": ["i2c", "uart", "spi", "can"]},
+          "label": {"type": "string", "description": "what the board's silkscreen calls it: RS485, RS232, CAN-H/L…"},
+          "sda": {"$ref": "#/$defs/gpio"}, "scl": {"$ref": "#/$defs/gpio"},
+          "frequency": {"type": "string", "pattern": "^[0-9]+(kHz|MHz)$"},
+          "tx": {"$ref": "#/$defs/gpio"}, "rx": {"$ref": "#/$defs/gpio"},
+          "flow_control": {"$ref": "#/$defs/gpio", "description": "an RS485 DE/RE pin; absent: the transceiver turns around by itself"},
+          "clk": {"$ref": "#/$defs/gpio"}, "mosi": {"$ref": "#/$defs/gpio"}, "miso": {"$ref": "#/$defs/gpio"},
+          "cs": {"$ref": "#/$defs/gpio"},
+          "driver": {"enum": ["esp32_can", "mcp2515"], "description": "a CAN bus: the ESP32's own (TWAI) or an MCP2515 on an SPI bus"},
+          "spi_bus": {"$ref": "#/$defs/id", "description": "an MCP2515: the SPI bus it sits on"},
+          "clock": {"type": "string", "description": "an MCP2515's crystal: 8MHZ, 16MHZ…"},
+          "transceiver": {"type": "string", "description": "e.g. 'MAX13487 (auto-direction)', 'SN65HVD231'"},
+          "termination": {"type": "string"},
+          "exclusive_group": {"type": "string", "description": "buses that share a connector or a chip resource: only one of a group may be used at a time"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "expanders": {
+      "type": "array",
+      "description": "I/O expanders: their pins carry fixed IO (relays, inputs, outputs)",
+      "items": {
+        "type": "object", "required": ["id", "chip"], "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "chip": {"enum": ["pcf8574", "pcf8575", "mcp23017", "pca9685", "gp8403", "74hc595"]},
+          "bus": {"$ref": "#/$defs/id", "description": "the I2C bus it sits on (all but the 74hc595)"},
+          "address": {"type": "string", "pattern": "^0x[0-9a-fA-F]{2}$"},
+          "data": {"$ref": "#/$defs/gpio"}, "clock": {"$ref": "#/$defs/gpio"},
+          "latch": {"$ref": "#/$defs/gpio"}, "oe": {"$ref": "#/$defs/gpio"},
+          "voltage": {"enum": ["5V", "10V"], "description": "a GP8403's output range, set by the board (default 10V)"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "fixed": {
+      "type": "array",
+      "description": "IO the board wires itself: pre-filled in the wizard, can be renamed or left out, never moved. On a GPIO, or on an expander's pin",
+      "items": {
+        "type": "object",
+        "required": ["kind", "id", "name"],
+        "additionalProperties": false,
+        "oneOf": [{"required": ["gpio"]}, {"required": ["expander", "pin"]}],
+        "properties": {
+          "kind": {"enum": ["relay", "output", "status_led", "led", "button", "input", "analog_in", "dac",
+                            "onewire_port", "buzzer", "ir_rx", "ir_tx", "rf_rx", "rf_tx"]},
+          "id": {"$ref": "#/$defs/id"},
+          "name": {"type": "string", "maxLength": 60},
+          "gpio": {"$ref": "#/$defs/gpio"},
+          "expander": {"$ref": "#/$defs/id"},
+          "pin": {"type": "integer", "minimum": 0, "maximum": 15},
+          "inverted": {"type": "boolean", "default": false, "description": "active-low"},
+          "restore_mode": {"enum": ["ALWAYS_OFF", "ALWAYS_ON", "RESTORE_DEFAULT_OFF"]},
+          "electrical": {"$ref": "#/$defs/electrical"},
+          "disputed": {"type": "string", "description": "sources disagree on this: what, and what to check on the hardware"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "init": {
+      "type": "array",
+      "description": "what the board needs at boot whatever the IO: an enable line held at a level, a reset pulse (e.g. the T-CAN485's transceiver power). Their pins are reserved",
+      "items": {
+        "type": "object", "required": ["gpio", "level", "why"], "additionalProperties": false,
+        "properties": {
+          "gpio": {"$ref": "#/$defs/gpio"},
+          "level": {"enum": ["high", "low"]},
+          "pulse_ms": {"type": "integer", "minimum": 1, "maximum": 1000, "description": "held this long from power-on, then the other level (a reset pulse); released before the board's bus chips are set up"},
+          "why": {"type": "string"}
+        }
+      }
+    },
+    "onboard": {
+      "type": "array",
+      "description": "chips on the board's buses that are not IO (an RTC, a display, an EEPROM): informational; they reserve their addresses",
+      "items": {
+        "type": "object", "required": ["chip"], "additionalProperties": false,
+        "properties": {
+          "chip": {"type": "string"}, "bus": {"$ref": "#/$defs/id"},
+          "address": {"type": "string", "pattern": "^0x[0-9a-fA-F]{2}$"}, "note": {"type": "string"}
+        }
+      }
+    },
+    "headers": {
+      "type": "array",
+      "description": "the GPIOs the board brings out for the user, by connector. Absent: every usable pin is offered",
+      "items": {
+        "type": "object", "required": ["name", "gpios"], "additionalProperties": false,
+        "properties": {"name": {"type": "string"}, "gpios": {"type": "array", "items": {"$ref": "#/$defs/gpio"}}}
+      }
+    },
+    "reserved": {
+      "type": "array",
+      "description": "GPIOs the board uses or leaves unconnected (never offered), with why",
+      "items": {
+        "type": "object", "required": ["gpio", "why"], "additionalProperties": false,
+        "properties": {"gpio": {"$ref": "#/$defs/gpio"}, "why": {"type": "string"}}
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "sources": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["what", "url"], "additionalProperties": false,
+        "properties": {"what": {"type": "string"}, "url": {"type": "string"}, "checked": {"type": "string"},
+                       "conflict": {"type": "string", "description": "where this source disagrees with another"}}
+      }
+    }
+  }
+}

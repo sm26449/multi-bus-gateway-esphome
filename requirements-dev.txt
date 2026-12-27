@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest>=7.4.0
+pytest-timeout>=2.2.0
+httpx>=0.24.0
+ruff==0.7.4
+jsonschema>=4.20       # tests: board profiles against boards/schema.json
+pyyaml>=6               # tests: the rendered YAML parses

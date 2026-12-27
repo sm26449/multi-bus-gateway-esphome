@@ -1,0 +1,8 @@
+{
+ "id": "energy_meter_s0",
+ "name": "Energy meter (S0 pulses)",
+ "description": "A meter's S0 output on a pulse counter, read as power: for 1000 imp/kWh, pulses per minute × 0.06 = kW. Change multiply for another meter constant (60 / imp per kWh).",
+ "io": [
+  {"kind": "pulse", "name": "Meter power", "update_s": 60, "multiply": 0.06, "unit": "kW", "decimals": 3}
+ ]
+}

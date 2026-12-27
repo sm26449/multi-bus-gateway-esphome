@@ -1,0 +1,122 @@
+{
+ "schema_version": 2,
+ "id": "test_t_can485",
+ "version": "0.1.0",
+ "name": "LilyGO T-CAN485",
+ "vendor": "LilyGO",
+ "licence": "CC-BY-4.0",
+ "family": "esp32",
+ "board": "esp32dev",
+ "flash": "4MB",
+ "module": "ESP32 + W25Q32 (no PSRAM)",
+ "usb": "ch9102",
+ "network": "wifi",
+ "programming": "USB-C (CH9102F, auto-reset); BOOT (IO0) and RST buttons",
+ "power": "terminal P3 (5–12 V by the README, 7–12 V by the shop: check) through an MT1471 buck; or USB",
+ "buses": [
+  {
+   "id": "rs485",
+   "type": "uart",
+   "label": "RS485",
+   "tx": 22,
+   "rx": 21,
+   "transceiver": "MAX13487E (auto-direction)"
+  },
+  {
+   "id": "can",
+   "type": "can",
+   "label": "CAN",
+   "driver": "esp32_can",
+   "tx": 27,
+   "rx": 26,
+   "transceiver": "SN65HVD231"
+  }
+ ],
+ "init": [
+  {
+   "gpio": 16,
+   "level": "high",
+   "why": "ME2107 boost enable: the 5 V for both transceivers (without it RS485 and CAN are dead)"
+  },
+  {
+   "gpio": 19,
+   "level": "high",
+   "why": "RS485 SHDN: high = the transceiver is on"
+  },
+  {
+   "gpio": 17,
+   "level": "high",
+   "why": "RS485 RE: high = auto-direction without hearing its own transmission"
+  },
+  {
+   "gpio": 23,
+   "level": "low",
+   "why": "CAN Rs: low = high-speed mode (high would be standby)"
+  }
+ ],
+ "fixed": [
+  {
+   "kind": "led",
+   "id": "rgb_led",
+   "name": "RGB LED (WS2812B data)",
+   "gpio": 4,
+   "note": "an addressable LED (WS2812B): its data line, not a plain on/off LED"
+  }
+ ],
+ "reserved": [
+  {
+   "gpio": 2,
+   "why": "SD card MISO"
+  },
+  {
+   "gpio": 15,
+   "why": "SD card MOSI"
+  },
+  {
+   "gpio": 14,
+   "why": "SD card SCLK"
+  },
+  {
+   "gpio": 13,
+   "why": "SD card CS"
+  }
+ ],
+ "headers": [
+  {
+   "name": "H1",
+   "gpios": [
+    25,
+    33,
+    12,
+    35,
+    32,
+    5,
+    34,
+    18
+   ]
+  }
+ ],
+ "notes": [
+  "GPIO16 must be held HIGH from boot, or RS485 and CAN get no power: the profile's init does it.",
+  "The README calls the RS485 enable 'IO9': a typo (IO9 is a flash pin); the code and the schematic say GPIO19.",
+  "GPIO12 (on H1) is the flash-voltage strap: keep it free of pull-ups at power-on."
+ ],
+ "sources": [
+  {
+   "what": "LilyGO repo: pin_config.h",
+   "url": "https://github.com/Xinyuan-LilyGO/T-CAN485/blob/main/lib/Mylibrary/pin_config.h",
+   "checked": "2026-10-10"
+  },
+  {
+   "what": "schematic (redrawn 2026-01)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-CAN485/blob/main/project/T-CAN485.pdf",
+   "checked": "2026-10-10",
+   "conflict": "its net names swap RS485_EN and RS485_SE relative to the code"
+  },
+  {
+   "what": "issue #48 (Q2 can be NC; dead CH9102 reports)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-CAN485/issues/48",
+   "checked": "2026-10-10"
+  }
+ ]
+}

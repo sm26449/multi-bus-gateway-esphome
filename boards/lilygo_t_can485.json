@@ -1,0 +1,65 @@
+{
+ "schema_version": 2,
+ "id": "lilygo_t_can485",
+ "version": "1.0.0",
+ "name": "LilyGO T-CAN485",
+ "vendor": "LilyGO",
+ "licence": "CC-BY-4.0",
+ "family": "esp32",
+ "board": "esp32dev",
+ "flash": "4MB",
+ "module": "bare ESP32 chip + W25Q32 flash (no module, no PSRAM)",
+ "psram": false,
+ "revision": "Q331 (CH9102F); schematic redrawn 2026-01-23 after issue #48",
+ "identify": "a bare ESP32 chip (no metal-can module) with a CH9102F next to the USB-C port, two 3-pin terminals (CAN, RS485), one WS2812 LED, a TF-card slot and a 2×15 header H1",
+ "usb": "ch9102",
+ "network": "wifi",
+ "programming": "USB-C through the on-board CH9102F with auto-reset; BOOT (IO0) and RST buttons",
+ "power": "terminal P3 through an MT1471 buck to 3.3 V, or 5 V from USB-C. The README says 5–12 V, the shop page DC 7–12 V: check. An ME2107 boost (enabled by GPIO16) makes the 5 V for both transceivers.",
+ "buses": [
+  {"id": "rs485", "type": "uart", "label": "RS485", "tx": 22, "rx": 21,
+   "transceiver": "MAX13487E (auto-direction)", "termination": "120 Ω fixed on the board, with 4.7 kΩ bias resistors",
+   "note": "the transceiver turns around by itself: no DE pin. Needs the GPIO16, GPIO19 and GPIO17 init lines"},
+  {"id": "can", "type": "can", "label": "CAN", "driver": "esp32_can", "tx": 27, "rx": 26,
+   "transceiver": "SN65HVD231", "termination": "120 Ω on the board",
+   "note": "needs GPIO16 (5 V) and GPIO23 LOW (high-speed mode)"}
+ ],
+ "init": [
+  {"gpio": 16, "level": "high", "why": "ME2107 boost enable: the 5 V for both transceivers (without it RS485 and CAN are dead)"},
+  {"gpio": 19, "level": "high", "why": "MAX13487E SHDN: high = the transceiver is on"},
+  {"gpio": 17, "level": "high", "why": "MAX13487E RE: high = auto-direction without hearing its own transmission"},
+  {"gpio": 23, "level": "low", "why": "SN65HVD231 Rs: low = high-speed mode (high would be standby)"}
+ ],
+ "fixed": [],
+ "reserved": [
+  {"gpio": 4, "why": "WS2812B RGB LED data line: an addressable LED (it needs ESPHome's esp32_rmt_led_strip, not an on/off output), which the wizard cannot generate yet"},
+  {"gpio": 2, "why": "TF card MISO"},
+  {"gpio": 15, "why": "TF card MOSI"},
+  {"gpio": 14, "why": "TF card SCLK"},
+  {"gpio": 13, "why": "TF card CS"},
+  {"gpio": 0, "why": "BOOT button and the CH9102F auto-reset"},
+  {"gpio": 1, "why": "UART0 TX, to the CH9102F (USB)"},
+  {"gpio": 3, "why": "UART0 RX, from the CH9102F (USB)"}
+ ],
+ "headers": [{"name": "H1 (2×15, only 8 GPIOs wired)", "gpios": [25, 33, 12, 35, 32, 5, 34, 18]}],
+ "notes": [
+  "GPIO16 must be held HIGH from boot, or RS485 and CAN get no power: the profile's init does it.",
+  "The README calls the RS485 enable 'IO9': a typo (IO9 is a flash pin); the code and the schematic say GPIO19.",
+  "The schematic's net names differ from the code's: GPIO19 (code RS485_EN) is the net RS485_SE and goes to the MAX13487E's SHDN; GPIO17 (code RS485_CALLBACK) is the net RS485_EN and goes to its RE. The wiring agrees with the code.",
+  "The RGB LED on GPIO4 is a WS2812B, not a plain LED: add it by hand as an esp32_rmt_led_strip light if wanted.",
+  "GPIO36 is labelled BAT_ADC on the schematic but nothing is connected to it, and it is not on H1.",
+  "GPIO12 (on H1) is the flash-voltage strap and GPIO5 (on H1) a strapping pin: keep them free of pull-ups at power-on. GPIO34 and GPIO35 (on H1) are input-only.",
+  "Issue #48: some units ship without Q2 (the reverse-polarity MOSFET, NC by design per LilyGO) and some report a dead CH9102F (no USB port appears)."
+ ],
+ "sources": [
+  {"what": "LilyGO repo: pin_config.h (RS485 22/21, EN 19, CALLBACK 17; CAN 27/26, speed mode 23; ME2107_EN 16; WS2812B 4; SD 2/15/14/13)", "url": "https://github.com/Xinyuan-LilyGO/T-CAN485/blob/main/lib/Mylibrary/pin_config.h", "checked": "2026-10-11"},
+  {"what": "examples RS485.ino and CAN.ino (boost HIGH, SHDN HIGH, RE HIGH, CAN speed mode LOW)", "url": "https://github.com/Xinyuan-LilyGO/T-CAN485/blob/main/examples/RS485/RS485.ino", "checked": "2026-10-11"},
+  {"what": "schematic (5 pages, redrawn 2026-01-23): ESP32 pin map, MAX13487E/SN65HVD231 wiring, H1 header, BAT_ADC unconnected", "url": "https://github.com/Xinyuan-LilyGO/T-CAN485/blob/main/project/T-CAN485.pdf", "checked": "2026-10-11",
+   "conflict": "its net names swap RS485_EN and RS485_SE relative to the code (the wiring to SHDN/RE agrees with the code)"},
+  {"what": "README (PinOverview; input 5–12 V)", "url": "https://github.com/Xinyuan-LilyGO/T-CAN485/blob/main/README.md", "checked": "2026-10-11",
+   "conflict": "RS485 EN given as IO9 (a typo for IO19); input 5–12 V vs the shop's 7–12 V"},
+  {"what": "shop page (ESP32, 4 MB, WS2812 on GPIO04, CH9102, DC 7–12 V)", "url": "https://lilygo.cc/products/t-can485", "checked": "2026-10-11",
+   "conflict": "DC 7–12 V, the README says 5–12 V"},
+  {"what": "issue #48 (Q2 can be NC; dead CH9102 reports)", "url": "https://github.com/Xinyuan-LilyGO/T-CAN485/issues/48", "checked": "2026-10-11"}
+ ]
+}

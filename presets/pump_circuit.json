@@ -1,0 +1,9 @@
+{
+ "id": "pump_circuit",
+ "name": "Pump circuit",
+ "description": "A circulation pump on a relay, and a 1-Wire bus for the circuit's supply and return temperatures (add the two DS18B20 from what the node finds on the bus).",
+ "io": [
+  {"kind": "relay", "name": "Pump", "note": "the pump's contactor or its own relay; OFF is the safe state (the fail-safe turns it off)"},
+  {"kind": "onewire", "name": "Circuit temperatures", "update_s": 30}
+ ]
+}

@@ -1,0 +1,299 @@
+# multi-bus-gateway-esphome — the node core
+# Copyright (C) 2026 Stefan Maldaianu <stefan@multibus.dev>  — AGPL-3.0-or-later
+#
+# Everything a node needs to belong to the gateway, as one ESPHome package.
+# The service renders this template into the dashboard's `.mbg-core.yaml`
+# (the leading dot keeps it out of the device lists) and every configuration
+# includes it — the basic image, the wizard's, and any written by hand:
+#
+#   packages:
+#     mbg: !include .mbg-core.yaml
+#
+# It expects these substitutions from the including configuration:
+#   mbg_family    the chip family id (esp32, esp32c3, esp8266, …)
+#   mbg_image     the configuration's name without .yaml
+#   mbg_firmware  what the node runs: "bootstrap" or "configured"
+#   mbg_extra_commands  commands the including configuration handles itself,
+#                 comma-separated ("" for none, "onewire_scan" …): announced
+#                 with the core's, and not refused as unknown here
+# and these !secret keys in secrets.yaml (the service writes them):
+#   mbg_ota_password, mbg_mqtt_username, mbg_mqtt_password
+#
+# Placeholders the service fills in (never edit the rendered file):
+#   @@BROKER@@ @@PORT@@   the broker as the nodes reach it
+#   @@OTA_BASE@@          the only server the node takes an update from
+#
+# The MQTT contract it implements is docs/mqtt-contract.md.
+
+# defaults a configuration may override (its own substitutions win): one
+# written before a substitution existed keeps compiling
+substitutions:
+  mbg_extra_commands: ""
+  # the build's identity, given by the service when it compiles (esphome -s
+  # mbg_build <identity>): the node announces exactly what it runs. Empty: a
+  # build made elsewhere (Device Builder, by hand)
+  mbg_build: ""
+
+# The network (Wi-Fi with Improv and a setup hotspot, Ethernet, or both) is
+# not here: each configuration renders its own from its board's `network`
+# (app/bootstrap.py network_yaml). Everything below works on any of them.
+
+ota:
+  - platform: esphome
+    password: !secret mbg_ota_password
+  # pull updates: told over MQTT, the node fetches its new firmware itself —
+  # it may sit behind NAT, where nothing can reach it to push one
+  - platform: http_request
+    on_error:
+      - script.execute:
+          id: mbg_event
+          status: failed
+          detail: "the update failed"
+
+http_request:
+  timeout: 30s
+  verify_ssl: false
+
+button:
+  - platform: factory_reset
+    id: mbg_factory_reset
+    internal: true
+
+globals:
+  - id: mbg_cmd_action
+    type: std::string
+  - id: mbg_cmd_url
+    type: std::string
+  - id: mbg_cmd_md5
+    type: std::string
+  - id: mbg_cmd_id
+    type: std::string
+  - id: mbg_subscribed
+    type: bool
+    initial_value: "false"
+  - id: mbg_cmd_level
+    type: std::string
+  - id: mbg_cmd_minutes
+    type: int
+  # how many times the node has started, kept across restarts (health: a node
+  # that keeps rebooting shows it here before anyone notices)
+  - id: mbg_boots
+    type: int
+    restore_value: true
+    initial_value: "0"
+  - id: mbg_log_minutes
+    type: int
+    initial_value: "10"
+
+mqtt:
+  broker: @@BROKER@@
+  port: @@PORT@@
+  username: !secret mbg_mqtt_username
+  password: !secret mbg_mqtt_password
+  # the default birth/will topic (<name>/status) lies outside mbg/nodes/, where
+  # the node's broker account cannot write; the announcements say it is alive
+  birth_message:
+  will_message:
+  discovery: false
+  log_topic: null
+  # a broker away does not restart the node (ESPHome's default: after 15 min,
+  # then every 15 min): the fail-safe turns the outputs off, and a restart
+  # would only drop the bridges' TCP clients and count as one
+  reboot_timeout: 0s
+  on_connect:
+    - lambda: |-
+        // the command topic carries the MAC, known only at run time; once is
+        // enough — the client subscribes again by itself after a reconnect
+        if (id(mbg_subscribed)) return;
+        id(mbg_subscribed) = true;
+        mqtt::global_mqtt_client->subscribe_json(
+            "mbg/nodes/" + get_mac_address() + "/cmd",
+            [](const std::string &topic, JsonObject root) {
+              std::string action = root["action"] | "";
+              if (id(mbg_command).is_running()) {
+                // busy (an update downloading, a restart on its way): refused
+                // BEFORE the running command's url/md5/id are touched;
+                // a command the configuration handles itself answers itself
+                if (action != "restart" && action != "factory_reset" && action != "update" && action != "log_level")
+                  return;
+                std::string cid = root["id"] | "";
+                mqtt::global_mqtt_client->publish_json(
+                    "mbg/nodes/" + get_mac_address() + "/event", [cid, action](JsonObject ev) {
+                      ev["id"] = cid;
+                      ev["action"] = action;
+                      ev["status"] = "refused";
+                      ev["detail"] = "busy with another command";
+                    }, 1, false);
+                return;
+              }
+              id(mbg_cmd_action) = action;
+              id(mbg_cmd_url) = root["url"] | "";
+              id(mbg_cmd_md5) = root["md5"] | "";
+              id(mbg_cmd_id) = root["id"] | "";
+              id(mbg_cmd_level) = root["level"] | "";
+              id(mbg_cmd_minutes) = root["minutes"] | 10;
+              id(mbg_command).execute();
+            }, 1);
+    - script.execute: mbg_announce
+
+interval:
+  - interval: 60s
+    then:
+      - script.execute: mbg_announce
+  # one boot counted as soon as the node runs, connected or not: a node that
+  # restarts before it reaches the broker is counted too. It reaches
+  # flash at the next preferences write (a minute), like every kept global
+  - interval: 2s
+    then:
+      - lambda: |-
+          static bool counted = false;
+          if (!counted) { counted = true; id(mbg_boots) += 1; }
+
+script:
+  - id: mbg_announce
+    then:
+      - if:
+          condition:
+            mqtt.connected:
+          then:
+            - mqtt.publish_json:
+                topic: !lambda 'return "mbg/nodes/" + get_mac_address() + "/announce";'
+                retain: true
+                payload: |-
+                  root["mac"] = get_mac_address();
+                  root["name"] = App.get_name();
+                  root["chip"] = "${mbg_family}";
+                  root["image"] = "${mbg_image}";
+                  root["firmware"] = "${mbg_firmware}";
+                  root["esphome"] = ESPHOME_VERSION;
+                  // ESPHome 2026.8+: build time and IP into buffers (the
+                  // string-returning calls are gone)
+                  char build[Application::BUILD_TIME_STR_SIZE];
+                  App.get_build_time_string(build);
+                  root["build"] = build;
+                  root["build_ts"] = (int64_t) App.get_build_time();
+                  root["build_id"] = "${mbg_build}";
+                  auto ips = network::get_ip_addresses();
+                  char ip[network::IP_ADDRESS_BUFFER_SIZE];
+                  ips[0].str_to(ip);
+                  root["ip"] = ip;
+                  #ifdef USE_WIFI
+                  if (wifi::global_wifi_component->is_connected())
+                    root["rssi"] = wifi::global_wifi_component->wifi_rssi();
+                  #endif
+                  // seconds since boot, in 64 bits: millis() wraps after 49.7 days
+                  #ifdef USE_ESP32
+                  root["uptime"] = (int64_t) (esp_timer_get_time() / 1000000);
+                  #else
+                  static uint32_t last_ms = 0;
+                  static uint64_t total_ms = 0;
+                  uint32_t now_ms = millis();
+                  total_ms += (uint32_t) (now_ms - last_ms);
+                  last_ms = now_ms;
+                  root["uptime"] = (int64_t) (total_ms / 1000);
+                  #endif
+                  // health: free memory (now, and the lowest since boot), why
+                  // it last started, and how many times it has
+                  root["boots"] = id(mbg_boots);
+                  #ifdef USE_ESP32
+                  root["heap"] = esp_get_free_heap_size();
+                  root["heap_min"] = esp_get_minimum_free_heap_size();
+                  const char *why = "unknown";
+                  switch (esp_reset_reason()) {
+                    case ESP_RST_POWERON: why = "power_on"; break;
+                    case ESP_RST_EXT: why = "external"; break;
+                    case ESP_RST_SW: why = "software"; break;
+                    case ESP_RST_PANIC: why = "panic"; break;
+                    case ESP_RST_INT_WDT: case ESP_RST_TASK_WDT: case ESP_RST_WDT: why = "watchdog"; break;
+                    case ESP_RST_DEEPSLEEP: why = "deep_sleep"; break;
+                    case ESP_RST_BROWNOUT: why = "brownout"; break;
+                    default: break;
+                  }
+                  root["reset"] = why;
+                  #endif
+                  #ifdef USE_ESP8266
+                  root["heap"] = ESP.getFreeHeap();
+                  root["reset"] = ESP.getResetReason().c_str();
+                  #endif
+                  std::string commands = "restart,update,factory_reset,log_level";
+                  std::string extra = "${mbg_extra_commands}";
+                  if (!extra.empty()) commands += "," + extra;
+                  root["commands"] = commands;
+
+  - id: mbg_event
+    parameters:
+      status: string
+      detail: string
+    then:
+      - mqtt.publish_json:
+          topic: !lambda 'return "mbg/nodes/" + get_mac_address() + "/event";'
+          payload: |-
+            root["id"] = id(mbg_cmd_id);
+            root["action"] = id(mbg_cmd_action);
+            root["status"] = status;
+            root["detail"] = detail;
+
+  - id: mbg_command
+    mode: single
+    then:
+      - if:
+          condition:
+            lambda: 'return id(mbg_cmd_action) == "restart";'
+          then:
+            - script.execute: {id: mbg_event, status: done, detail: "restarting"}
+            - delay: 500ms
+            - lambda: 'App.safe_reboot();'
+      - if:
+          condition:
+            lambda: 'return id(mbg_cmd_action) == "factory_reset";'
+          then:
+            - script.execute: {id: mbg_event, status: done, detail: "erasing the settings, Wi-Fi included"}
+            - delay: 500ms
+            - button.press: mbg_factory_reset
+      - if:
+          condition:
+            lambda: 'return id(mbg_cmd_action) == "update";'
+          then:
+            - if:
+                # only from the server baked in here: whoever reaches the
+                # broker must not be able to hand a node someone else's firmware
+                condition:
+                  lambda: 'return id(mbg_cmd_url).rfind("@@OTA_BASE@@/", 0) == 0 && id(mbg_cmd_md5).size() == 32;'
+                then:
+                  - script.execute: {id: mbg_event, status: started, detail: "downloading"}
+                  - delay: 200ms
+                  - ota.http_request.flash:
+                      url: !lambda 'return id(mbg_cmd_url);'
+                      md5: !lambda 'return id(mbg_cmd_md5);'
+                else:
+                  - script.execute: {id: mbg_event, status: refused, detail: "not from this node's server"}
+      - if:
+          # the log on mbg/nodes/<mac>/log (a configured node): warnings and
+          # errors by default; "debug" (or "info") for a while, then back
+          condition:
+            lambda: 'return id(mbg_cmd_action) == "log_level";'
+          then:
+            - lambda: |-
+                const std::string &l = id(mbg_cmd_level);
+                int lvl = l == "debug" ? ESPHOME_LOG_LEVEL_DEBUG : l == "info" ? ESPHOME_LOG_LEVEL_INFO : ESPHOME_LOG_LEVEL_WARN;
+                mqtt::global_mqtt_client->set_log_level(lvl);
+                id(mbg_log_minutes) = std::max(1, std::min(60, id(mbg_cmd_minutes)));
+            - script.execute: {id: mbg_event, status: done, detail: !lambda 'return "log level " + (id(mbg_cmd_level).empty() ? std::string("warn") : id(mbg_cmd_level));'}
+            - script.execute: mbg_log_reset
+      - if:
+          condition:
+            lambda: |-
+              const std::string &a = id(mbg_cmd_action);
+              if (a == "restart" || a == "factory_reset" || a == "update" || a == "log_level") return false;
+              // a command the configuration handles itself (it answers it too)
+              std::string extra = ",${mbg_extra_commands},";
+              return extra.find("," + a + ",") == std::string::npos;
+          then:
+            - script.execute: {id: mbg_event, status: refused, detail: "unknown command"}
+
+  # back to warnings after the minutes the log_level command asked for
+  - id: mbg_log_reset
+    mode: restart
+    then:
+      - delay: !lambda 'return id(mbg_log_minutes) * 60000;'
+      - lambda: 'mqtt::global_mqtt_client->set_log_level(ESPHOME_LOG_LEVEL_WARN);'

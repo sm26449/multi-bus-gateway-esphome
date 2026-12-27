@@ -1,0 +1,21 @@
+# The serial bridge on ESPHome's host platform: the firmware as a Linux process,
+# its UART on a pseudo-terminal. Built and run by scripts/test_firmware.sh.
+esphome:
+  name: sb-host
+host:
+logger:
+  level: DEBUG
+network:
+external_components:
+  - source:
+      type: local
+      path: /comp
+    components: [mbg_serial_bridge]
+uart:
+  - id: u
+    port: /tmp/ttyprobe
+    baud_rate: 9600
+mbg_serial_bridge:
+  - id: rs485
+    uart_id: u
+    port: 4196

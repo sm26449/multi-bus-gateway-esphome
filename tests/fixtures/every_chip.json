@@ -1,0 +1,194 @@
+{
+ "schema_version": 2,
+ "id": "test_every_chip",
+ "version": "0.1.0",
+ "name": "Test board: every expander chip",
+ "family": "esp32",
+ "board": "esp32dev",
+ "buses": [
+  {
+   "id": "i2c_a",
+   "type": "i2c",
+   "sda": 4,
+   "scl": 15,
+   "frequency": "400kHz"
+  },
+  {
+   "id": "i2c_b",
+   "type": "i2c",
+   "sda": 21,
+   "scl": 22,
+   "note": "unused by the IO: not rendered"
+  },
+  {
+   "id": "spi_a",
+   "type": "spi",
+   "clk": 18,
+   "mosi": 23,
+   "miso": 19
+  },
+  {
+   "id": "can_b",
+   "type": "can",
+   "label": "CAN2",
+   "driver": "mcp2515",
+   "spi_bus": "spi_a",
+   "cs": 5,
+   "clock": "16MHZ",
+   "transceiver": "TJA1050"
+  }
+ ],
+ "expanders": [
+  {
+   "id": "pcf_a",
+   "chip": "pcf8575",
+   "bus": "i2c_a",
+   "address": "0x20"
+  },
+  {
+   "id": "mcp_a",
+   "chip": "mcp23017",
+   "bus": "i2c_a",
+   "address": "0x21"
+  },
+  {
+   "id": "sr_a",
+   "chip": "74hc595",
+   "data": 13,
+   "clock": 14,
+   "latch": 27,
+   "oe": 12
+  },
+  {
+   "id": "dac_a",
+   "chip": "gp8403",
+   "bus": "i2c_a",
+   "address": "0x58",
+   "voltage": "10V"
+  },
+  {
+   "id": "pwm_a",
+   "chip": "pca9685",
+   "bus": "i2c_a",
+   "address": "0x40"
+  },
+  {
+   "id": "pcf_unused",
+   "chip": "pcf8574",
+   "bus": "i2c_b",
+   "address": "0x24"
+  }
+ ],
+ "fixed": [
+  {
+   "kind": "relay",
+   "id": "k1",
+   "name": "K1",
+   "expander": "sr_a",
+   "pin": 0,
+   "restore_mode": "ALWAYS_OFF"
+  },
+  {
+   "kind": "relay",
+   "id": "k2",
+   "name": "K2",
+   "expander": "pcf_a",
+   "pin": 9,
+   "inverted": true
+  },
+  {
+   "kind": "input",
+   "id": "di1",
+   "name": "DI1",
+   "expander": "mcp_a",
+   "pin": 3,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   }
+  },
+  {
+   "kind": "dac",
+   "id": "ao1",
+   "name": "AO1",
+   "expander": "dac_a",
+   "pin": 0,
+   "electrical": {
+    "range": "0-10V"
+   }
+  },
+  {
+   "kind": "dac",
+   "id": "ao2",
+   "name": "AO2",
+   "gpio": 25,
+   "electrical": {
+    "range": "0-5V"
+   }
+  },
+  {
+   "kind": "analog_in",
+   "id": "ai1",
+   "name": "AI1",
+   "gpio": 36,
+   "electrical": {
+    "range": "4-20mA",
+    "scale": {
+     "calibrate_linear": [
+      "0.6 -> 4.0",
+      "3.0 -> 20.0"
+     ],
+     "unit": "mA"
+    }
+   }
+  },
+  {
+   "kind": "analog_in",
+   "id": "ai2",
+   "name": "AI2",
+   "gpio": 39,
+   "electrical": {
+    "range": "0-10V",
+    "scale": {
+     "multiply": 3.2,
+     "unit": "V"
+    }
+   }
+  },
+  {
+   "kind": "onewire_port",
+   "id": "ow1",
+   "name": "1-Wire 1",
+   "gpio": 32,
+   "electrical": {
+    "onboard_pullup": true
+   }
+  },
+  {
+   "kind": "buzzer",
+   "id": "bz",
+   "name": "Buzzer",
+   "gpio": 33
+  }
+ ],
+ "init": [
+  {
+   "gpio": 16,
+   "level": "high",
+   "why": "the transceivers' power"
+  },
+  {
+   "gpio": 17,
+   "level": "low",
+   "pulse_ms": 50,
+   "why": "a reset pulse"
+  }
+ ],
+ "sources": [
+  {
+   "what": "made up, for the tests",
+   "url": "tests/fixtures/every_chip.json"
+  }
+ ]
+}

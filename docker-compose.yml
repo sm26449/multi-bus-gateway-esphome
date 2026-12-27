@@ -1,0 +1,132 @@
+# multi-bus-gateway-esphome next to a Multi-Bus Gateway that already runs on this
+# host. Copy .env.example to .env and fill it in first; README.md has the steps.
+#
+# The page has no login of its own: it trusts the user and role a reverse proxy
+# got from the gateway. So port 8090 is never published here. The optional
+# "proxy" profile is such a proxy; docs/reverse-proxy.md says what another must do.
+# PROXY_SECRET is what the two share, so that no other container can pose as it.
+name: mbg-esphome
+
+x-common: &common
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+
+services:
+  mbg-esphome:
+    <<: *common
+    build: .
+    image: mbg-esphome:local
+    init: true
+    depends_on:
+      esphome-compiler: {condition: service_healthy}
+    networks: [gateway, compiler]
+    ports:
+      # update downloads only: one route, one-time random tokens. The nodes need it.
+      - "${OTA_BIND:-0.0.0.0}:${OTA_PORT:-8091}:8091"
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - data:/data
+    environment:
+      AUTH_MODE: forward
+      ESPHOME_URL: http://esphome-compiler:6052
+      COMPILER_TOKEN: ${COMPILER_TOKEN:?run "openssl rand -hex 32" and set COMPILER_TOKEN in .env}
+      # the proxy adds it to every request; without it the login headers are refused
+      PROXY_SECRET: ${PROXY_SECRET:?run "openssl rand -hex 32" and set PROXY_SECRET in .env}
+      # the broker as the nodes reach it, and the nodes' own account
+      NODE_MQTT_HOST: ${NODE_MQTT_HOST:?set NODE_MQTT_HOST in .env, the LAN address the nodes reach the broker at}
+      NODE_MQTT_PORT: ${NODE_MQTT_PORT:-1883}
+      NODE_MQTT_USERNAME: ${NODE_MQTT_USERNAME:-mbg-node}
+      NODE_MQTT_PASSWORD: ${NODE_MQTT_PASSWORD:?set NODE_MQTT_PASSWORD in .env, the password of the nodes' broker account}
+      NODE_OTA_URL: ${NODE_OTA_URL:-http://${NODE_MQTT_HOST}:${OTA_PORT:-8091}}
+      # the broker as this service reaches it, and its own account
+      MQTT_HOST: ${MQTT_HOST:-mosquitto}
+      MQTT_PORT: ${MQTT_PORT:-1883}
+      MQTT_USERNAME: ${MQTT_USERNAME:-mbg-esphome}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:?set MQTT_PASSWORD in .env, the password of this service's broker account}
+      MBG_URL: ${MBG_URL:-http://multi-bus-gateway:8080}
+      MBG_TOKEN: ${MBG_TOKEN:-}
+      ALERTD_URL: ${ALERTD_URL:-}
+      ALERTD_API_KEY: ${ALERTD_API_KEY:-}
+      ALERT_OFFLINE_S: ${ALERT_OFFLINE_S:-300}
+      BUILDER_URL: ${BUILDER_URL:-}
+
+  # ESPHome's command line. It holds the secrets the images are built with: no
+  # port, a token on every request, a network only the service shares.
+  esphome-compiler:
+    <<: *common
+    build: ./compiler
+    image: mbg-esphome-compiler:local
+    init: true
+    networks: [compiler]
+    volumes:
+      - esphome-config:/config
+      - esphome-data:/data
+      - esphome-cache:/cache
+    environment:
+      COMPILER_TOKEN: ${COMPILER_TOKEN:?run "openssl rand -hex 32" and set COMPILER_TOKEN in .env}
+      ESPHOME_DATA_DIR: /data
+
+  # ── profile "proxy": the gateway and /nodes on one HTTPS address ──────────
+  # asks the gateway as a visitor: with its login off everyone would be admin,
+  # so the proxy below is not started
+  login-check:
+    image: mbg-esphome:local
+    profiles: [proxy]
+    command: ["python", "-m", "app.check_login"]
+    depends_on:
+      mbg-esphome: {condition: service_healthy}
+    networks: [gateway]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    read_only: true
+    environment:
+      MBG_URL: ${MBG_URL:-http://multi-bus-gateway:8080}
+
+  proxy:
+    <<: *common
+    image: traefik:v3.8.0@sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17
+    profiles: [proxy]
+    depends_on:
+      login-check: {condition: service_completed_successfully}
+    networks: [gateway]
+    ports:
+      - "${HTTPS_BIND:-0.0.0.0}:${HTTPS_PORT:-443}:443"
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    read_only: true
+    command:
+      - --entryPoints.websecure.address=:443
+      - --entryPoints.ping.address=127.0.0.1:8082
+      - --ping.entryPoint=ping
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --global.checkNewVersion=false
+      - --global.sendAnonymousUsage=false
+    environment:
+      GATEWAY_HOST: ${GATEWAY_HOST:-gateway.example.com}
+      PROXY_SECRET: ${PROXY_SECRET:?run "openssl rand -hex 32" and set PROXY_SECRET in .env}
+      MBG_URL: ${MBG_URL:-http://multi-bus-gateway:8080}
+    volumes:
+      - ./examples/traefik/dynamic:/etc/traefik/dynamic:ro
+      - ./examples/traefik/certs:/certs:ro
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping.entryPoint=ping", "--entryPoints.ping.address=127.0.0.1:8082"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+
+networks:
+  gateway:
+    external: true
+    name: ${MBG_NETWORK:?set MBG_NETWORK in .env, the docker network of the gateway}
+  compiler: {}
+
+volumes:
+  data: {}
+  esphome-config: {}
+  esphome-data: {}
+  esphome-cache: {}

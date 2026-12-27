@@ -1,0 +1,673 @@
+{
+ "schema_version": 2,
+ "version": "1.0.0",
+ "vendor": "KinCony",
+ "licence": "CC-BY-4.0",
+ "id": "kincony_kc868_a16v3",
+ "name": "KinCony KC868-A16v3 (ESP32-S3)",
+ "family": "esp32s3",
+ "board": "esp32-s3-devkitc-1",
+ "flash": "16MB",
+ "flash_mode": "dio",
+ "module": "ESP32-S3-WROOM-1U (N16R8), external antenna (IPEX)",
+ "psram": true,
+ "psram_mode": "octal",
+ "revision": "v3 (ESP32-S3, W5500)",
+ "identify": "an ESP32-S3-WROOM-1U module with an antenna lead, native USB-C, a W5500 Ethernet chip and an SD card slot; the v1 A16 has an ESP32 module, a CH340C and a LAN8720 (its own profile)",
+ "usb": "native",
+ "network": "wifi+ethernet",
+ "ethernet": {
+  "type": "W5500",
+  "clk_pin": "GPIO42",
+  "mosi_pin": "GPIO43",
+  "miso_pin": "GPIO44",
+  "cs_pin": "GPIO15",
+  "interrupt_pin": "GPIO2",
+  "reset_pin": "GPIO1"
+ },
+ "programming": "native USB-C (USB-Serial/JTAG; KinCony's YAML sets the logger to USB_SERIAL_JTAG); S1 reset, S2 download (GPIO0)",
+ "power": "12/24 V DC, with reverse-polarity (NTC) protection",
+ "buses": [
+  {
+   "id": "i2c_a",
+   "type": "i2c",
+   "sda": 9,
+   "scl": 10,
+   "frequency": "400kHz"
+  },
+  {
+   "id": "rs485",
+   "type": "uart",
+   "label": "RS485",
+   "tx": 16,
+   "rx": 17,
+   "transceiver": "MAX13487 (auto-direction; RE/DE tied on the board)"
+  }
+ ],
+ "expanders": [
+  {
+   "id": "pcf_out1",
+   "chip": "pcf8574",
+   "bus": "i2c_a",
+   "address": "0x24",
+   "note": "outputs 1–8"
+  },
+  {
+   "id": "pcf_out2",
+   "chip": "pcf8574",
+   "bus": "i2c_a",
+   "address": "0x25",
+   "note": "outputs 9–16"
+  },
+  {
+   "id": "pcf_in1",
+   "chip": "pcf8574",
+   "bus": "i2c_a",
+   "address": "0x21",
+   "note": "inputs 1–8 by KinCony's YAML (disputed, see the inputs)"
+  },
+  {
+   "id": "pcf_in2",
+   "chip": "pcf8574",
+   "bus": "i2c_a",
+   "address": "0x22",
+   "note": "inputs 9–16 by KinCony's YAML (disputed)"
+  }
+ ],
+ "fixed": [
+  {
+   "kind": "output",
+   "id": "output_1",
+   "name": "Output 1",
+   "expander": "pcf_out1",
+   "pin": 0,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_2",
+   "name": "Output 2",
+   "expander": "pcf_out1",
+   "pin": 1,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_3",
+   "name": "Output 3",
+   "expander": "pcf_out1",
+   "pin": 2,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_4",
+   "name": "Output 4",
+   "expander": "pcf_out1",
+   "pin": 3,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_5",
+   "name": "Output 5",
+   "expander": "pcf_out1",
+   "pin": 4,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_6",
+   "name": "Output 6",
+   "expander": "pcf_out1",
+   "pin": 5,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_7",
+   "name": "Output 7",
+   "expander": "pcf_out1",
+   "pin": 6,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_8",
+   "name": "Output 8",
+   "expander": "pcf_out1",
+   "pin": 7,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_9",
+   "name": "Output 9",
+   "expander": "pcf_out2",
+   "pin": 0,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_10",
+   "name": "Output 10",
+   "expander": "pcf_out2",
+   "pin": 1,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_11",
+   "name": "Output 11",
+   "expander": "pcf_out2",
+   "pin": 2,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_12",
+   "name": "Output 12",
+   "expander": "pcf_out2",
+   "pin": 3,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_13",
+   "name": "Output 13",
+   "expander": "pcf_out2",
+   "pin": 4,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_14",
+   "name": "Output 14",
+   "expander": "pcf_out2",
+   "pin": 5,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_15",
+   "name": "Output 15",
+   "expander": "pcf_out2",
+   "pin": 6,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_16",
+   "name": "Output 16",
+   "expander": "pcf_out2",
+   "pin": 7,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "input",
+   "id": "input_1",
+   "name": "Input 1",
+   "expander": "pcf_in1",
+   "pin": 0,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "input",
+   "id": "input_2",
+   "name": "Input 2",
+   "expander": "pcf_in1",
+   "pin": 1,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "input",
+   "id": "input_3",
+   "name": "Input 3",
+   "expander": "pcf_in1",
+   "pin": 2,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "input",
+   "id": "input_4",
+   "name": "Input 4",
+   "expander": "pcf_in1",
+   "pin": 3,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "input",
+   "id": "input_5",
+   "name": "Input 5",
+   "expander": "pcf_in1",
+   "pin": 4,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "input",
+   "id": "input_6",
+   "name": "Input 6",
+   "expander": "pcf_in1",
+   "pin": 5,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "input",
+   "id": "input_7",
+   "name": "Input 7",
+   "expander": "pcf_in1",
+   "pin": 6,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "input",
+   "id": "input_8",
+   "name": "Input 8",
+   "expander": "pcf_in1",
+   "pin": 7,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "input",
+   "id": "input_9",
+   "name": "Input 9",
+   "expander": "pcf_in2",
+   "pin": 0,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "input",
+   "id": "input_10",
+   "name": "Input 10",
+   "expander": "pcf_in2",
+   "pin": 1,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "input",
+   "id": "input_11",
+   "name": "Input 11",
+   "expander": "pcf_in2",
+   "pin": 2,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "input",
+   "id": "input_12",
+   "name": "Input 12",
+   "expander": "pcf_in2",
+   "pin": 3,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "input",
+   "id": "input_13",
+   "name": "Input 13",
+   "expander": "pcf_in2",
+   "pin": 4,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "input",
+   "id": "input_14",
+   "name": "Input 14",
+   "expander": "pcf_in2",
+   "pin": 5,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "input",
+   "id": "input_15",
+   "name": "Input 15",
+   "expander": "pcf_in2",
+   "pin": 6,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "input",
+   "id": "input_16",
+   "name": "Input 16",
+   "expander": "pcf_in2",
+   "pin": 7,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "KinCony's YAML (and ESPHome/Device Builder) put inputs 1–8 at 0x21 and 9–16 at 0x22; a user in the same forum thread reports X01 shows up as input 9, i.e. 1–8 are at 0x22 (as on the v1 A16). Close input 1 and check which entry follows; swap the two expander addresses if it is input 9"
+  },
+  {
+   "kind": "button",
+   "id": "btn_download",
+   "name": "Download button (S2)",
+   "gpio": 0,
+   "inverted": true,
+   "note": "GPIO0 is a strapping pin: holding it at reset enters the bootloader"
+  },
+  {
+   "kind": "analog_in",
+   "id": "a1",
+   "name": "A1",
+   "gpio": 4,
+   "electrical": {
+    "range": "0-5V",
+    "scale": {
+     "multiply": 1.51,
+     "unit": "V"
+    }
+   },
+   "note": "KinCony's YAML: × 1.51 (× 1.60256 above 3.11 V on the pin)"
+  },
+  {
+   "kind": "analog_in",
+   "id": "a2",
+   "name": "A2",
+   "gpio": 6,
+   "electrical": {
+    "range": "0-5V",
+    "scale": {
+     "multiply": 1.51,
+     "unit": "V"
+    }
+   },
+   "note": "KinCony's YAML: same as A1"
+  },
+  {
+   "kind": "analog_in",
+   "id": "a3",
+   "name": "A3",
+   "gpio": 7,
+   "electrical": {
+    "range": "0-20mA",
+    "scale": {
+     "multiply": 6.6667,
+     "unit": "mA"
+    }
+   },
+   "disputed": "the product page says all four inputs are DC 0–5 V; KinCony's and ESPHome's YAML read A3 as current (× 6.6667 → mA, a 150 Ω shunt). Measure the terminal's resistance to GND (≈150 Ω = current input) before connecting a voltage source"
+  },
+  {
+   "kind": "analog_in",
+   "id": "a4",
+   "name": "A4",
+   "gpio": 5,
+   "electrical": {
+    "range": "0-20mA",
+    "scale": {
+     "multiply": 6.6667,
+     "unit": "mA"
+    }
+   },
+   "disputed": "as A3: the product page says 0–5 V, KinCony's YAML reads mA (× 6.6667). Check on the hardware"
+  },
+  {
+   "kind": "onewire_port",
+   "id": "ow_1",
+   "name": "1-Wire 1",
+   "gpio": 47,
+   "electrical": {
+    "onboard_pullup": true
+   }
+  },
+  {
+   "kind": "onewire_port",
+   "id": "ow_2",
+   "name": "1-Wire 2",
+   "gpio": 48,
+   "electrical": {
+    "onboard_pullup": true
+   }
+  },
+  {
+   "kind": "onewire_port",
+   "id": "ow_3",
+   "name": "1-Wire 3",
+   "gpio": 38,
+   "electrical": {
+    "onboard_pullup": true
+   }
+  },
+  {
+   "kind": "rf_rx",
+   "id": "rf_rx",
+   "name": "433 MHz receiver",
+   "gpio": 8,
+   "note": "plug-in 433 MHz receiver socket"
+  },
+  {
+   "kind": "rf_tx",
+   "id": "rf_tx",
+   "name": "433 MHz transmitter",
+   "gpio": 18,
+   "note": "plug-in 433 MHz transmitter socket"
+  }
+ ],
+ "onboard": [
+  {
+   "chip": "24C02 (EEPROM)",
+   "bus": "i2c_a",
+   "address": "0x50"
+  },
+  {
+   "chip": "DS3231 (RTC)",
+   "bus": "i2c_a",
+   "address": "0x68"
+  },
+  {
+   "chip": "SSD1306 display",
+   "bus": "i2c_a",
+   "address": "0x3C"
+  }
+ ],
+ "headers": [
+  {
+   "name": "free GPIO beside the ESP32-S3 module (no pull-ups)",
+   "gpios": [
+    39,
+    40,
+    41
+   ]
+  }
+ ],
+ "reserved": [
+  {
+   "gpio": 19,
+   "why": "native USB D−"
+  },
+  {
+   "gpio": 20,
+   "why": "native USB D+"
+  },
+  {
+   "gpio": 12,
+   "why": "SD card SPI MOSI (no official ESPHome SD component)"
+  },
+  {
+   "gpio": 13,
+   "why": "SD card SPI SCK"
+  },
+  {
+   "gpio": 14,
+   "why": "SD card SPI MISO"
+  },
+  {
+   "gpio": 11,
+   "why": "SD card CS"
+  },
+  {
+   "gpio": 21,
+   "why": "SD card detect"
+  }
+ ],
+ "notes": [
+  "The 16 outputs are MOSFET drivers (KinCony: up to 10 A per channel) that switch the supply voltage to a load, not relay contacts; active-low on the PCF8574 (inverted), as KinCony's YAML has them.",
+  "The 16 inputs are optocoupled dry contacts (up to 500 m of cable), active-low (inverted). The input expanders' interrupt lines are not wired to the ESP: inputs are polled, not for pulse counting.",
+  "The 1-Wire terminals have their pull-ups on the board; the free GPIOs 39–41 have none.",
+  "flash_mode dio, as KinCony's and ESPHome's YAML set it.",
+  "Wi-Fi and Ethernet together need ESPHome 2026.8 or later (network: priority); on older ESPHome the node is Ethernet-only.",
+  "KinCony's YAML uses the deprecated attenuation 11db; the node emits 12db."
+ ],
+ "sources": [
+  {
+   "what": "KinCony forum: KC868-A16v3 ESP32-S3 IO pins define",
+   "url": "https://www.kincony.com/forum/printthread.php?tid=7614",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "KinCony forum: KC868-A16v3 ESPHome YAML (W5500, I2C 400 kHz, PCF8574 addresses, ADC factors, flash_mode dio)",
+   "url": "https://www.kincony.com/forum/printthread.php?tid=7615",
+   "checked": "2026-10-11",
+   "conflict": "a user reply in the thread (2025-03-14) says the input expanders are swapped: inputs 1–8 at 0x22"
+  },
+  {
+   "what": "KinCony product page (12/24 V, WROOM-1U N16R8, 0–5 V analog, free GPIO 39–41)",
+   "url": "https://www.kincony.com/esp32-s3-16-channel-gpio-module.html",
+   "checked": "2026-10-11",
+   "conflict": "says A1–A4 are all DC 0–5 V; KinCony's YAML reads A3/A4 as mA"
+  },
+  {
+   "what": "devices.esphome.io (agrees with KinCony's YAML)",
+   "url": "https://devices.esphome.io/devices/kincony-kc868-a16v3/",
+   "checked": "2026-10-11"
+  }
+ ]
+}

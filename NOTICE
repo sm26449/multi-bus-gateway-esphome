@@ -1,0 +1,49 @@
+multi-bus-gateway-esphome
+Copyright (C) 2026 Stefan Maldaianu <stefan@multibus.dev>
+Licensed under the GNU Affero General Public License v3.0 or later (LICENSE).
+
+This product includes third-party software, shipped unmodified in
+static/vendor/ (checksums in static/vendor/SHA256SUMS):
+
+- esp-web-tools 10.4.0 — https://github.com/esphome/esp-web-tools
+  Copyright (c) ESPHome. Apache License 2.0 (static/vendor/esp-web-tools/LICENSE).
+  The dist/web bundle of the npm package. It is minified and carries:
+  - lit, lit-html, lit-element, @lit/reactive-element (BSD-3-Clause),
+    tslib (0BSD), pako (MIT AND Zlib), atob-lite (MIT): their texts are in
+    THIRD-PARTY-LICENSES.txt;
+  - @material/web, improv-wifi-serial-sdk, esptool-js 0.6.0 (Apache-2.0,
+    the same text as static/vendor/esp-web-tools/LICENSE);
+  - Espressif's LEGACY flasher stubs, the stub_flasher_*.js files: small
+    programs the browser loads into the chip while it writes. GNU GPL version 2
+    or later (LICENSES/GPL-2.0-or-later.txt). They are the files of esptool-js
+    0.6.0; their source is
+    https://github.com/espressif/esptool-legacy-flasher-stub
+
+- esptool-js 0.7.0 — https://github.com/espressif/esptool-js
+  Copyright (c) Espressif Systems (Shanghai) Co., Ltd. Apache License 2.0
+  (static/vendor/esptool-js/LICENSE). bundle.js from the npm package. It
+  carries pako (MIT AND Zlib), atob-lite (MIT) and Espressif's flasher stubs
+  (https://github.com/espressif/esp-flasher-stub, Apache-2.0 OR MIT).
+
+It also includes data derived from:
+
+- esp-hal esp-metadata (https://github.com/esp-rs/esp-hal, esp-metadata/devices/
+  <chip>/gpio.toml, at the commit recorded in each boards/_chips/*.json):
+  Espressif's GPIO tables. MIT OR Apache-2.0. Transformed into
+  boards/_chips/ by scripts/gen_chips.py.
+- Board facts in boards/*.json are taken from each vendor's schematic and
+  examples (LilyGO's GitHub repositories, KinCony's schematics, forum and
+  product pages), listed in the file's "sources". Some were cross-checked
+  against devices.esphome.io and ESPHome Device Builder's board manifests
+  (https://github.com/esphome/device-builder, Apache-2.0), named in the
+  same "sources" where used.
+- app/esphome_integrations.txt: the names of ESPHome's integrations (the
+  folder names of esphome/components at the compiler's version), so ids
+  ESPHome refuses are refused first.
+
+At run time the service drives, but does not include:
+- ESPHome (https://github.com/esphome/esphome) — the compiler, in its own container
+  (compiler/Dockerfile builds on its image). Python parts MIT, C++ parts GPL-3.0.
+
+Python dependencies installed in the image are listed with their exact
+versions in requirements.lock; their licences are in docs/dependencies.md.

@@ -1,0 +1,167 @@
+{
+ "schema_version": 2,
+ "id": "lilygo_t_2can",
+ "version": "1.0.0",
+ "name": "LilyGO T-2CAN (ESP32-S3, TWAI + MCP2515)",
+ "vendor": "LilyGO",
+ "licence": "CC-BY-4.0",
+ "family": "esp32s3",
+ "board": "esp32-s3-devkitc-1",
+ "flash": "16MB",
+ "module": "ESP32-S3-WROOM-1U-N16R8 (external antenna)",
+ "psram": true,
+ "psram_mode": "octal",
+ "revision": "T-2Can V1.0 (H784), schematic 2025-07",
+ "identify": "the second CAN chip next to the SPI lines: MCP2515 with a 16 MHz crystal = T-2CAN (H784, this profile); MCP2518FD with a 40 MHz crystal = T-2CAN FD (H784-A, profile lilygo_t_2can_fd). Two isolated TD501MCAN transceiver modules and two 4-pin 3.81 mm CAN terminals on both.",
+ "usb": "native",
+ "network": "wifi",
+ "programming": "native USB-C (the S3's own USB, GPIO19/20); hold BOOT (GPIO0) and press RST if the port does not appear. UART0 is also on a 4-pin SH1.0 connector (CNC1).",
+ "power": "2-pin 5.08 mm terminal through an SS24 diode to an SY8303 buck (5 V), then an RT9080 to 3.3 V; or USB-C VBUS. The shop says DC 5–12 V; the schematic names the input net +24 V and fits 50 V input capacitors: check before going above 12 V.",
+ "buses": [
+  {
+   "id": "can_twai",
+   "type": "can",
+   "label": "CAN (TWAI) — terminal P1",
+   "driver": "esp32_can",
+   "tx": 7,
+   "rx": 6,
+   "transceiver": "TD501MCAN (isolated module) through an MS4553S level shifter",
+   "termination": "120 Ω fixed on the board",
+   "note": "the S3's own CAN controller; the schematic's nets on this side are suffixed B (TXB_CAN on GPIO6, RXB_CAN on GPIO7, CANHB/CANLB)"
+  },
+  {
+   "id": "spi_mcp",
+   "type": "spi",
+   "label": "SPI (MCP2515)",
+   "clk": 12,
+   "mosi": 11,
+   "miso": 13
+  },
+  {
+   "id": "can_mcp",
+   "type": "can",
+   "label": "CAN (MCP2515) — terminal P2",
+   "driver": "mcp2515",
+   "spi_bus": "spi_mcp",
+   "cs": 10,
+   "clock": "16MHZ",
+   "transceiver": "TD501MCAN (isolated module) through an MS4553S level shifter",
+   "termination": "120 Ω fixed on the board",
+   "note": "MCP2515 RESET# on GPIO9 (pulsed by init), INT# on GPIO8 (ESPHome's mcp2515 polls and does not use it). The schematic's nets on this side are suffixed A"
+  }
+ ],
+ "init": [
+  {
+   "gpio": 9,
+   "level": "low",
+   "pulse_ms": 10,
+   "why": "MCP2515 RESET#: held LOW 10 ms at boot, then HIGH (LilyGO's ESPHome YAML does this in on_boot before the CAN setup; its Arduino code pulses it for 100 ms)"
+  }
+ ],
+ "fixed": [],
+ "reserved": [
+  {
+   "gpio": 8,
+   "why": "MCP2515 INT# (10 kΩ pull-up); ESPHome's mcp2515 does not use it"
+  },
+  {
+   "gpio": 0,
+   "why": "BOOT button"
+  },
+  {
+   "gpio": 19,
+   "why": "native USB D-"
+  },
+  {
+   "gpio": 20,
+   "why": "native USB D+"
+  }
+ ],
+ "headers": [
+  {
+   "name": "2×13 header (2.54 mm)",
+   "gpios": [
+    39,
+    38,
+    42,
+    41,
+    40,
+    16,
+    4,
+    15,
+    5,
+    45,
+    48,
+    47,
+    21,
+    14,
+    17,
+    18,
+    46,
+    3
+   ]
+  },
+  {
+   "name": "CNC2 (4-pin SH1.0: GND, 3.3 V, IO1, IO2)",
+   "gpios": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "CNC1 (4-pin SH1.0: GND, 3.3 V, UART0 TX, RX)",
+   "gpios": [
+    43,
+    44
+   ]
+  }
+ ],
+ "notes": [
+  "The 2×13 header also brings out GPIO35, 36 and 37: on this N16R8 module they belong to the octal PSRAM. Never wire them; this profile leaves them out of the header list.",
+  "GPIO3, 45 and 46 on the header are ESP32-S3 strapping pins: nothing on them may pull them at power-on.",
+  "The MCP2515 reset is an init line (a 10 ms LOW pulse on GPIO9). If the second bus stays silent after a cold boot, check in the log that the pulse ran before the mcp2515 setup.",
+  "Both CAN terminals have a fixed 120 Ω termination on the board: on a bus that already has two terminators, remove it or use the board at a bus end.",
+  "The transceivers are isolated modules powered from the board's 5 V; each terminal (3.81 mm, 4-pin) carries CANH, CANL and the isolated ground.",
+  "The schematic's TXB/RXB net names are seen from the transceiver: GPIO6 is the ESP's CAN RX and GPIO7 its CAN TX, as LilyGO's code and ESPHome YAML say.",
+  "UART0 on CNC1 is free when the logger runs over the native USB (ESPHome's default on the S3)."
+ ],
+ "sources": [
+  {
+   "what": "pin_config.h (CAN_TX 7, CAN_RX 6; SPI 12/11/13; MCP2515 CS 10, RST 9, INT 8; ESP_BOOT 0)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-2Can/blob/main/libraries/private_library/pin_config.h",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "LilyGO's ESPHome YAML (esp32_can TX 7 / RX 6; mcp2515 CS 10, clock 16MHz; GPIO9 reset pulse LOW 10 ms then HIGH; tested on ESPHome 2026.8.2, esp-idf)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-2Can/blob/main/esphome/T-2Can_V1.0_202609081501.yaml",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "schematic T-2Can V1.0 (module pin map, MCP2515 + 16 MHz crystal, MS4553S level shifters, TD501MCAN, 120 Ω, 2×13 header, CNC1/CNC2, SY8303 power)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-2Can/blob/main/project/T-2Can_V1.0.pdf",
+   "checked": "2026-10-11",
+   "conflict": "the input net is labelled +24 V; the shop says DC 5–12 V"
+  },
+  {
+   "what": "README (module ESP32-S3-WROOM-1U MCN16R8; MCP2515 vs MCP2518 versions)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-2Can/blob/main/README.md",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "Arduino example can.ino (MCP2515 reset pulse, 100 ms)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-2Can/blob/main/examples/can/can.ino",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "platformio.ini (16 MB flash, qio_opi = octal PSRAM)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-2Can/blob/main/platformio.ini",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "shop page (ESP32-S3, 16 MB flash, 8 MB PSRAM, BOOT + RST, DC 5–12 V; variants H784 and H784-A FD)",
+   "url": "https://lilygo.cc/products/t-2can",
+   "checked": "2026-10-11",
+   "conflict": "DC 5–12 V vs the schematic's +24 V input net"
+  }
+ ]
+}

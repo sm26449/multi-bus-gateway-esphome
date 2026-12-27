@@ -1,0 +1,213 @@
+{
+ "schema_version": 2,
+ "id": "lilygo_t_connect",
+ "version": "1.0.0",
+ "name": "LilyGO T-Connect (4 module channels)",
+ "vendor": "LilyGO",
+ "licence": "CC-BY-4.0",
+ "family": "esp32s3",
+ "board": "esp32-s3-devkitc-1",
+ "flash": "16MB",
+ "module": "ESP32-S3R8 chip on the board + 16 MB flash",
+ "psram": true,
+ "psram_mode": "octal",
+ "revision": "T-Connect V1.0 (H732-02, schematic 2024-07)",
+ "identify": "one board with four 4-pin module slots and four APA102 LEDs; no Ethernet jack, no relay (the T-Connect Pro is a different, stacked product with a W5500 RJ45)",
+ "usb": "native",
+ "network": "wifi",
+ "programming": "USB-C on the chip's own USB (GPIO19/20); hold BOOT (S1, GPIO0) while plugging in or pressing RST (S2) if the upload does not start",
+ "power": "2-pin terminal through an SS24 diode into an SY8303 buck to 5 V (the net is named +24V, the input caps are 35 V parts; LilyGO states no input range), or USB-C VBUS; an SY8089 makes the 3.3 V",
+ "buses": [
+  {
+   "id": "ch1_rs485",
+   "type": "uart",
+   "label": "Channel 1 (RS485 module)",
+   "tx": 4,
+   "rx": 5,
+   "transceiver": "Mornsun TD501D485H-A (isolated, auto-direction)",
+   "exclusive_group": "ch1",
+   "note": "only if an RS485 module is plugged into channel 1; slot D on the schematic (nets 485D_*), through a 2-bit level translator to the module's 5 V side"
+  },
+  {
+   "id": "ch1_can",
+   "type": "can",
+   "label": "Channel 1 (CAN module)",
+   "driver": "esp32_can",
+   "tx": 4,
+   "rx": 5,
+   "transceiver": "Mornsun TD501MCANFD (isolated)",
+   "exclusive_group": "ch1",
+   "note": "only if a CAN module is plugged into channel 1; the ESP32-S3 has one TWAI, so one CAN channel per board; slot D on the schematic (nets 485D_*), through a 2-bit level translator to the module's 5 V side"
+  },
+  {
+   "id": "ch2_rs485",
+   "type": "uart",
+   "label": "Channel 2 (RS485 module)",
+   "tx": 6,
+   "rx": 7,
+   "transceiver": "Mornsun TD501D485H-A (isolated, auto-direction)",
+   "exclusive_group": "ch2",
+   "note": "only if an RS485 module is plugged into channel 2; slot C on the schematic (nets 485C_*), through a 2-bit level translator to the module's 5 V side"
+  },
+  {
+   "id": "ch2_can",
+   "type": "can",
+   "label": "Channel 2 (CAN module)",
+   "driver": "esp32_can",
+   "tx": 6,
+   "rx": 7,
+   "transceiver": "Mornsun TD501MCANFD (isolated)",
+   "exclusive_group": "ch2",
+   "note": "only if a CAN module is plugged into channel 2; the ESP32-S3 has one TWAI, so one CAN channel per board; slot C on the schematic (nets 485C_*), through a 2-bit level translator to the module's 5 V side"
+  },
+  {
+   "id": "ch3_rs485",
+   "type": "uart",
+   "label": "Channel 3 (RS485 module)",
+   "tx": 17,
+   "rx": 18,
+   "transceiver": "Mornsun TD501D485H-A (isolated, auto-direction)",
+   "exclusive_group": "ch3",
+   "note": "only if an RS485 module is plugged into channel 3; slot B on the schematic (nets 485B_*), through a 2-bit level translator to the module's 5 V side"
+  },
+  {
+   "id": "ch3_can",
+   "type": "can",
+   "label": "Channel 3 (CAN module)",
+   "driver": "esp32_can",
+   "tx": 17,
+   "rx": 18,
+   "transceiver": "Mornsun TD501MCANFD (isolated)",
+   "exclusive_group": "ch3",
+   "note": "only if a CAN module is plugged into channel 3; the ESP32-S3 has one TWAI, so one CAN channel per board; slot B on the schematic (nets 485B_*), through a 2-bit level translator to the module's 5 V side"
+  },
+  {
+   "id": "ch4_rs485",
+   "type": "uart",
+   "label": "Channel 4 (RS485 module)",
+   "tx": 9,
+   "rx": 10,
+   "transceiver": "Mornsun TD501D485H-A (isolated, auto-direction)",
+   "exclusive_group": "ch4",
+   "note": "only if an RS485 module is plugged into channel 4; slot A on the schematic (nets 485A_*), through a 2-bit level translator to the module's 5 V side"
+  },
+  {
+   "id": "ch4_can",
+   "type": "can",
+   "label": "Channel 4 (CAN module)",
+   "driver": "esp32_can",
+   "tx": 9,
+   "rx": 10,
+   "transceiver": "Mornsun TD501MCANFD (isolated)",
+   "exclusive_group": "ch4",
+   "note": "only if a CAN module is plugged into channel 4; the ESP32-S3 has one TWAI, so one CAN channel per board; slot A on the schematic (nets 485A_*), through a 2-bit level translator to the module's 5 V side"
+  }
+ ],
+ "reserved": [
+  {
+   "gpio": 0,
+   "why": "BOOT button S1 (10 kΩ pull-up)"
+  },
+  {
+   "gpio": 8,
+   "why": "APA102 LED chain data (4 LEDs, LED2–LED5): no fixed kind for an APA102 yet; ESPHome's apa102 light with data_pin 8, clock_pin 3, num_leds 4 drives it"
+  },
+  {
+   "gpio": 3,
+   "why": "APA102 LED chain clock (strapping pin: JTAG source select)"
+  },
+  {
+   "gpio": 15,
+   "why": "32.768 kHz crystal X1 (XTAL_32K_P)"
+  },
+  {
+   "gpio": 16,
+   "why": "32.768 kHz crystal X1 (XTAL_32K_N)"
+  },
+  {
+   "gpio": 19,
+   "why": "native USB D− (the USB-C port)"
+  },
+  {
+   "gpio": 20,
+   "why": "native USB D+ (the USB-C port)"
+  },
+  {
+   "gpio": 43,
+   "why": "UART0 TX on the 4-pin 'Uart' connector"
+  },
+  {
+   "gpio": 44,
+   "why": "UART0 RX on the 4-pin 'Uart' connector"
+  }
+ ],
+ "headers": [
+  {
+   "name": "2×12 pin header (5 V, 3.3 V, GND + GPIOs)",
+   "gpios": [
+    1,
+    2,
+    11,
+    12,
+    13,
+    14,
+    21,
+    38,
+    39,
+    40,
+    41,
+    42,
+    45,
+    46,
+    47,
+    48
+   ]
+  }
+ ],
+ "notes": [
+  "Each channel carries one plug-in module: an RS485 module (TD501D485H-A) or a CAN module (TD501MCANFD). Pick the matching bus per channel; the pins are the same. The S3 has one TWAI, so at most one channel can be CAN (LilyGO: 'up to three RS485 and one CAN').",
+  "The channel numbers are LilyGO's code (pin_config.h TX_1..TX_4). The schematic letters the slots the other way round: channel 1 (IO4/5) is slot D, channel 2 (IO6/7) C, channel 3 (IO17/18) B, channel 4 (IO9/10) A. Check the silkscreen before wiring.",
+  "The RS485 modules turn the line around by themselves (no DE pin) and are isolated (2500 VDC by the datasheet). The board shows no 120 Ω termination on the bus side: add it at the bus ends if needed.",
+  "The ESP32-S3 has three UARTs and UART0 is the 4-pin 'Uart' connector; this service runs at most two UART buses on an S3 beside its log, so four RS485 modules cannot all be bridged by one node.",
+  "The 2×12 header also brings out GPIO35, 36 and 37: on the ESP32-S3R8 they belong to the octal PSRAM, never wire them. GPIO45 and GPIO46 on it are strapping pins: keep them free of pull-ups at power-on.",
+  "An RS232 module (LilyGO's RS232_2 example on channel 4) is not documented for this board."
+ ],
+ "sources": [
+  {
+   "what": "LilyGO repo: pin_config.h (APA102 8/3, RS485/CAN TX_1..4 = 4/5, 6/7, 17/18, 9/10, KEY_BOOT 0)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-Connect/blob/main/libraries/Mylibrary/pin_config.h",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "schematic T-Connect V1.0 (ESP32-S3R8, slots A–D, level translators, 2×12 header, X1 on IO15/16, UART connector, SY8303/SY8089, 4× APA102)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-Connect/blob/main/project/T-Connect_V1.0.pdf",
+   "checked": "2026-10-11",
+   "conflict": "it letters the slots D, C, B, A for the code's channels 1–4, and its net names are crossed (485D_RXD is the ESP's TX on IO4)"
+  },
+  {
+   "what": "README (pin overview: CAN and RS485 share the pins; up to 3× RS485 + 1× CAN; 'Uart' connector is UART0)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-Connect/blob/main/README.md",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "examples RS485.cpp, CAN.ino (TWAI on each channel in turn), APA102_Blink.ino (NUM_LEDS 4, BGR)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-Connect/blob/main/examples",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "TD501D485H-A datasheet (auto-direction, isolated)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-Connect/blob/main/information/TD501D485H-A_K-CUT.pdf",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "TD501MCANFD datasheet (isolated CAN FD, 3.3/5 V controller side)",
+   "url": "https://github.com/Xinyuan-LilyGO/T-Connect/blob/main/information/TD501MCANFD_MORNSUN.pdf",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "LilyGO shop page (ESP32-S3, 16 MB flash, 8 MB PSRAM, APA102, Reset + Boot; no supply range)",
+   "url": "https://lilygo.cc/products/t-connect",
+   "checked": "2026-10-11"
+  }
+ ]
+}

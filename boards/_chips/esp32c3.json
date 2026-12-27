@@ -1,0 +1,351 @@
+{
+ "family": "esp32c3",
+ "generated_by": "scripts/gen_chips.py",
+ "sources": [
+  {
+   "what": "pin table",
+   "url": "https://raw.githubusercontent.com/esp-rs/esp-hal/f8ad3c38ad9e1db5be6efe4845a441f0d5b5638b/esp-metadata/devices/esp32c3/gpio.toml",
+   "licence": "MIT OR Apache-2.0 (esp-rs/esp-hal)"
+  },
+  {
+   "what": "notes",
+   "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/peripherals/gpio.html"
+  }
+ ],
+ "pins": [
+  {
+   "gpio": 0,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH0",
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 1,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH1",
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 2,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH2",
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "strapping"
+   ],
+   "warnings": [
+    "strapping pin: its level at reset selects the boot mode \u2014 a load that pulls it at power-on can stop the chip from booting, and it may toggle during boot"
+   ]
+  },
+  {
+   "gpio": 3,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH3",
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 4,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH4",
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 5,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 6,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 7,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 8,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "strapping"
+   ],
+   "warnings": [
+    "strapping pin: its level at reset selects the boot mode \u2014 a load that pulls it at power-on can stop the chip from booting, and it may toggle during boot"
+   ]
+  },
+  {
+   "gpio": 9,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "strapping"
+   ],
+   "warnings": [
+    "strapping pin: its level at reset selects the boot mode \u2014 a load that pulls it at power-on can stop the chip from booting, and it may toggle during boot"
+   ]
+  },
+  {
+   "gpio": 10,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 11,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable"
+   ]
+  },
+  {
+   "gpio": 12,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable"
+   ]
+  },
+  {
+   "gpio": 13,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable"
+   ]
+  },
+  {
+   "gpio": 14,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable"
+   ]
+  },
+  {
+   "gpio": 15,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable"
+   ]
+  },
+  {
+   "gpio": 16,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable"
+   ]
+  },
+  {
+   "gpio": 17,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable"
+   ]
+  },
+  {
+   "gpio": 18,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "native USB D-: using it disables the USB serial/JTAG port"
+   ]
+  },
+  {
+   "gpio": 19,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "native USB D+: using it disables the USB serial/JTAG port"
+   ]
+  },
+  {
+   "gpio": 20,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "UART0 RX"
+   ]
+  },
+  {
+   "gpio": 21,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "UART0 TX: the boot log uses it"
+   ]
+  }
+ ]
+}

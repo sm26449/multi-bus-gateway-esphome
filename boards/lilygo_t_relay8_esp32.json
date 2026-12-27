@@ -1,0 +1,72 @@
+{
+ "schema_version": 2,
+ "id": "lilygo_t_relay8_esp32",
+ "version": "1.0.0",
+ "name": "LilyGO T-Relay 5V 8 Channel (ESP32)",
+ "vendor": "LilyGO",
+ "licence": "CC-BY-4.0",
+ "family": "esp32",
+ "board": "esp32dev",
+ "flash": "4MB",
+ "module": "ESP32-WROVER-B (schematic) / ESP32-WROVER-E (shop page)",
+ "psram": true,
+ "revision": "H561 (the only 8-relay T-Relay; no revisions in LilyGO's repo)",
+ "identify": "eight blue relays (K1–K8) in two rows, an ESP32-WROVER module, a USB-C port with no USB-serial chip next to it, and a 2×11 header P5. The 4-relay T-Relay is a different profile (lilygo_t_relay_esp32); the T-Relay-S3 (6 relays through a 74HC595) is a different board.",
+ "usb": "external",
+ "network": "wifi",
+ "programming": "no USB-serial chip on the board: the USB-C port J1 carries UART0 (GPIO1/3), GPIO0 and EN for LilyGO's T-U2T adapter (sold as the H561+Q320 kit), or any 3.3 V USB-serial adapter with auto-reset. S1 is the reset (EN) button; there is no BOOT button.",
+ "power": "DC_IN (2-pin header) through an MP1593 buck to 5 V (relays) and an RT9080 to 3.3 V; the shop gives DC 12–24 V. Or 5 V from the USB-C VBUS (through an SS34 diode).",
+ "fixed": [
+  {"kind": "relay", "id": "relay_1", "name": "Relay 1", "gpio": 33, "restore_mode": "ALWAYS_OFF",
+   "electrical": {"range": "relay_250VAC_10A", "note": "HRS4H-S-DC5V, changeover: 10 A 250 VAC on NO, 6 A on NC; the shop says DC 28 V max"},
+   "note": "K1 → terminal P9 (3-pin, NO/COM/NC); through a PC817 optocoupler and an S8050, active-high"},
+  {"kind": "relay", "id": "relay_2", "name": "Relay 2", "gpio": 32, "restore_mode": "ALWAYS_OFF",
+   "electrical": {"range": "relay_250VAC_10A"}, "note": "K2 → terminal P7"},
+  {"kind": "relay", "id": "relay_3", "name": "Relay 3", "gpio": 13, "restore_mode": "ALWAYS_OFF",
+   "electrical": {"range": "relay_250VAC_10A"}, "note": "K3 → terminal P8"},
+  {"kind": "relay", "id": "relay_4", "name": "Relay 4", "gpio": 12, "restore_mode": "ALWAYS_OFF",
+   "electrical": {"range": "relay_250VAC_10A"},
+   "note": "K4 → terminal P6. GPIO12 is the flash-voltage strap: it must be LOW at power-on (the relay is off then, so it boots); never add a pull-up on this line"},
+  {"kind": "relay", "id": "relay_5", "name": "Relay 5", "gpio": 21, "restore_mode": "ALWAYS_OFF",
+   "electrical": {"range": "relay_250VAC_10A"}, "note": "K5 → terminal P1"},
+  {"kind": "relay", "id": "relay_6", "name": "Relay 6", "gpio": 19, "restore_mode": "ALWAYS_OFF",
+   "electrical": {"range": "relay_250VAC_10A"}, "note": "K6 → terminal P2"},
+  {"kind": "relay", "id": "relay_7", "name": "Relay 7", "gpio": 18, "restore_mode": "ALWAYS_OFF",
+   "electrical": {"range": "relay_250VAC_10A"}, "note": "K7 → terminal P3"},
+  {"kind": "relay", "id": "relay_8", "name": "Relay 8", "gpio": 5, "restore_mode": "ALWAYS_OFF",
+   "electrical": {"range": "relay_250VAC_10A"},
+   "note": "K8 → terminal P4. GPIO5 is a strapping pin and toggles at reset: the relay may click once at power-on — never wire it to a load that must not pulse"},
+  {"kind": "status_led", "id": "status_led", "name": "Status LED (red)", "gpio": 25, "inverted": true,
+   "note": "LED5 from 3.3 V through 2 kΩ to GPIO25: lit when the pin is LOW"}
+ ],
+ "headers": [
+  {"name": "P5 (2×11, 2.54 mm)", "gpios": [14, 2, 15, 4, 35, 39, 36, 34, 26, 27, 22, 23]}
+ ],
+ "reserved": [
+  {"gpio": 0, "why": "boot mode, wired to the USB-C programming port (DTR auto-reset)"},
+  {"gpio": 1, "why": "UART0 TX, on the USB-C programming port"},
+  {"gpio": 3, "why": "UART0 RX, on the USB-C programming port"},
+  {"gpio": 16, "why": "not connected (the WROVER's PSRAM)"},
+  {"gpio": 17, "why": "not connected (the WROVER's PSRAM)"}
+ ],
+ "notes": [
+  "The terminal blocks are not numbered like the relays: K1→P9, K2→P7, K3→P8, K4→P6, K5→P1, K6→P2, K7→P3, K8→P4. Follow the K number printed next to each relay, which matches the GPIO order here.",
+  "The schematic's net names count the other way (GPIO21_KT1 … GPIO33_KT8); its relay designators (K1 = GPIO33 … K8 = GPIO5) agree with LilyGO's code and ESPHome YAML, which this profile follows.",
+  "Each relay has its own indicator LED driven by the relay coil, not by a GPIO.",
+  "GPIO12 (relay 4) selects the flash voltage at reset and GPIO5 (relay 8) is a strapping pin: keep both free of external pull-ups.",
+  "P5 also carries 3.3 V and GND. GPIO34, 35, 36 and 39 on P5 are input-only, with no internal pull resistors.",
+  "Optional T-Relay W5500 Shield (H671) plugs onto P5 and uses CLK 22, MOSI 26, MISO 34, CS 27, RST 23, INT 36 (LilyGO's T-Relay-8-ESP32-W5500.yaml, clock_speed 8MHz). It is not on the board, so this profile stays Wi-Fi; with the shield fitted, keep those six P5 pins free.",
+  "The relays switch on 5 V and are rated 10 A 250 VAC (NO) / 6 A (NC); the shop page limits DC loads to 28 V. Check the rating against the load."
+ ],
+ "sources": [
+  {"what": "schematic (3 pages; module ESP32-WROVER-B, relay K-designators, P5 header, LED5 on GPIO25)", "url": "https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay/blob/main/Schematic/T_Relay8_ESP32.pdf", "checked": "2026-10-11",
+   "conflict": "net names GPIO21_KT1 … GPIO33_KT8 count the other way from the relay designators and the code; the module is WROVER-B here and WROVER-E on the shop page"},
+  {"what": "LilyGO's ESPHome example (Relay #1..#8 = GPIO33, 32, 13, 12, 21, 19, 18, 5)", "url": "https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay/blob/main/ESPHome/T-Relay-8-ESP32.yaml", "checked": "2026-10-11"},
+  {"what": "LilyGO's ESPHome example with the W5500 shield", "url": "https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay/blob/main/ESPHome/T-Relay-8-ESP32-W5500.yaml", "checked": "2026-10-11"},
+  {"what": "LilyGO's Arduino example (RELAY_PIN_1..8, LED_PIN 25; HIGH = on)", "url": "https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay/blob/main/examples/T-Relay-8-ESP32/simple/Simple.ino", "checked": "2026-10-11"},
+  {"what": "W5500 example pin_config.h (RELAY8_PIN_1..8, PIN_W5500_MISO 34 for the 8-relay board)", "url": "https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay/blob/main/examples/T-Relay-8-ESP32/W5500_EthernetServer_Relay8/pin_config.h", "checked": "2026-10-11"},
+  {"what": "relay datasheet HRS4H (contact rating)", "url": "https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay/blob/main/docs/HRS4-DC5V.pdf", "checked": "2026-10-11"},
+  {"what": "shop page (ESP32-WROVER-E, 4 MB flash, 8 MB PSRAM, K1–K8 = IO33, 32, 13, 12, 21, 19, 18, 05, DC 12–24 V)", "url": "https://lilygo.cc/products/t-relay-5v-8-channel-relay", "checked": "2026-10-11",
+   "conflict": "module WROVER-E, the schematic says WROVER-B"}
+ ]
+}

@@ -1,0 +1,31 @@
+# Exact versions the image installs (Dockerfile: pip install -r requirements.lock), from
+# pip freeze in multi-bus-gateway-esphome:latest (python:3.11-slim, Python 3.11.17).
+# requirements.txt holds the allowed ranges; this file is what runs. Every name in
+# requirements.txt must be here (tests/test_dependencies.py). See docs/dependencies.md.
+annotated-doc==0.0.5
+annotated-types==0.8.0
+anyio==4.15.1
+attrs==26.1.0
+click==8.5.0
+fastapi==0.143.0
+h11==0.16.0
+httptools==0.9.0
+idna==3.20
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+opentelemetry-api==1.45.1
+packaging==26.3
+paho-mqtt==2.1.0
+pydantic==2.14.0
+pydantic_core==2.50.0
+python-dotenv==1.2.4
+PyYAML==6.0.3
+referencing==0.37.0
+rpds-py==2026.9.1
+starlette==1.7.0
+typing-inspection==0.4.4
+typing_extensions==4.16.0
+uvicorn==0.54.0
+uvloop==0.23.0
+watchfiles==1.3.0
+websockets==17.2

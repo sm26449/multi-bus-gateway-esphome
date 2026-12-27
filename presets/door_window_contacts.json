@@ -1,0 +1,9 @@
+{
+ "id": "door_window_contacts",
+ "name": "Door and window contacts",
+ "description": "Two dry contacts (reed switches) to GND, with the pin's pull-up: closed reads ON.",
+ "io": [
+  {"kind": "input", "name": "Door", "pull": "up", "debounce_ms": 50, "device_class": "door"},
+  {"kind": "input", "name": "Window", "pull": "up", "debounce_ms": 50, "device_class": "window"}
+ ]
+}

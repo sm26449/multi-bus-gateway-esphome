@@ -1,0 +1,587 @@
+{
+ "family": "esp32",
+ "generated_by": "scripts/gen_chips.py",
+ "sources": [
+  {
+   "what": "pin table",
+   "url": "https://raw.githubusercontent.com/esp-rs/esp-hal/f8ad3c38ad9e1db5be6efe4845a441f0d5b5638b/esp-metadata/devices/esp32/gpio.toml",
+   "licence": "MIT OR Apache-2.0 (esp-rs/esp-hal)"
+  },
+  {
+   "what": "notes",
+   "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html"
+  }
+ ],
+ "pins": [
+  {
+   "gpio": 0,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH1",
+   "touch": "TOUCH1",
+   "dac": null,
+   "limitations": [
+    "strapping"
+   ],
+   "warnings": [
+    "strapping pin: its level at reset selects the boot mode \u2014 a load that pulls it at power-on can stop the chip from booting, and it may toggle during boot",
+    "ADC2 shares its hardware with Wi-Fi: on the ESP32 a read fails while Wi-Fi uses it \u2014 prefer ADC1 (GPIO 32\u201339). Espressif ESP-IDF, ADC oneshot, \"Hardware Limitations\""
+   ]
+  },
+  {
+   "gpio": 1,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "UART0 TX: the boot log and USB-serial flashing use it"
+   ]
+  },
+  {
+   "gpio": 2,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH2",
+   "touch": "TOUCH2",
+   "dac": null,
+   "limitations": [
+    "strapping"
+   ],
+   "warnings": [
+    "strapping pin: its level at reset selects the boot mode \u2014 a load that pulls it at power-on can stop the chip from booting, and it may toggle during boot",
+    "ADC2 shares its hardware with Wi-Fi: on the ESP32 a read fails while Wi-Fi uses it \u2014 prefer ADC1 (GPIO 32\u201339). Espressif ESP-IDF, ADC oneshot, \"Hardware Limitations\""
+   ]
+  },
+  {
+   "gpio": 3,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "UART0 RX: USB-serial flashing uses it"
+   ]
+  },
+  {
+   "gpio": 4,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH0",
+   "touch": "TOUCH0",
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: on the ESP32 a read fails while Wi-Fi uses it \u2014 prefer ADC1 (GPIO 32\u201339). Espressif ESP-IDF, ADC oneshot, \"Hardware Limitations\""
+   ]
+  },
+  {
+   "gpio": 5,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "strapping"
+   ],
+   "warnings": [
+    "strapping pin: its level at reset selects the boot mode \u2014 a load that pulls it at power-on can stop the chip from booting, and it may toggle during boot"
+   ]
+  },
+  {
+   "gpio": 6,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash",
+    "spi_psram"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable",
+    "wired to the PSRAM on modules that have it (e.g. WROVER, \u2026R2/R8): free only on modules without PSRAM"
+   ]
+  },
+  {
+   "gpio": 7,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash",
+    "spi_psram"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable",
+    "wired to the PSRAM on modules that have it (e.g. WROVER, \u2026R2/R8): free only on modules without PSRAM"
+   ]
+  },
+  {
+   "gpio": 8,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash",
+    "spi_psram"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable",
+    "wired to the PSRAM on modules that have it (e.g. WROVER, \u2026R2/R8): free only on modules without PSRAM"
+   ]
+  },
+  {
+   "gpio": 9,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash",
+    "spi_psram"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable",
+    "wired to the PSRAM on modules that have it (e.g. WROVER, \u2026R2/R8): free only on modules without PSRAM"
+   ]
+  },
+  {
+   "gpio": 10,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash",
+    "spi_psram"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable",
+    "wired to the PSRAM on modules that have it (e.g. WROVER, \u2026R2/R8): free only on modules without PSRAM"
+   ]
+  },
+  {
+   "gpio": 11,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash",
+    "spi_psram"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable",
+    "wired to the PSRAM on modules that have it (e.g. WROVER, \u2026R2/R8): free only on modules without PSRAM"
+   ]
+  },
+  {
+   "gpio": 12,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH5",
+   "touch": "TOUCH5",
+   "dac": null,
+   "limitations": [
+    "strapping"
+   ],
+   "warnings": [
+    "strapping pin: its level at reset selects the boot mode \u2014 a load that pulls it at power-on can stop the chip from booting, and it may toggle during boot",
+    "ADC2 shares its hardware with Wi-Fi: on the ESP32 a read fails while Wi-Fi uses it \u2014 prefer ADC1 (GPIO 32\u201339). Espressif ESP-IDF, ADC oneshot, \"Hardware Limitations\""
+   ]
+  },
+  {
+   "gpio": 13,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH4",
+   "touch": "TOUCH4",
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: on the ESP32 a read fails while Wi-Fi uses it \u2014 prefer ADC1 (GPIO 32\u201339). Espressif ESP-IDF, ADC oneshot, \"Hardware Limitations\""
+   ]
+  },
+  {
+   "gpio": 14,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH6",
+   "touch": "TOUCH6",
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: on the ESP32 a read fails while Wi-Fi uses it \u2014 prefer ADC1 (GPIO 32\u201339). Espressif ESP-IDF, ADC oneshot, \"Hardware Limitations\""
+   ]
+  },
+  {
+   "gpio": 15,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH3",
+   "touch": "TOUCH3",
+   "dac": null,
+   "limitations": [
+    "strapping"
+   ],
+   "warnings": [
+    "strapping pin: its level at reset selects the boot mode \u2014 a load that pulls it at power-on can stop the chip from booting, and it may toggle during boot",
+    "ADC2 shares its hardware with Wi-Fi: on the ESP32 a read fails while Wi-Fi uses it \u2014 prefer ADC1 (GPIO 32\u201339). Espressif ESP-IDF, ADC oneshot, \"Hardware Limitations\""
+   ]
+  },
+  {
+   "gpio": 16,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_flash",
+    "spi_psram"
+   ],
+   "warnings": [
+    "wired to the module's flash: not usable",
+    "wired to the PSRAM on modules that have it (e.g. WROVER, \u2026R2/R8): free only on modules without PSRAM",
+    "flash on ESP32-PICO-D4 / D2WD packages, PSRAM on WROVER; free on WROOM modules"
+   ]
+  },
+  {
+   "gpio": 17,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "spi_psram"
+   ],
+   "warnings": [
+    "wired to the PSRAM on modules that have it (e.g. WROVER, \u2026R2/R8): free only on modules without PSRAM"
+   ]
+  },
+  {
+   "gpio": 18,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 19,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 20,
+   "usable": false,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "esp32_pico_v3"
+   ],
+   "warnings": [
+    "exists only on the ESP32-PICO-V3"
+   ]
+  },
+  {
+   "gpio": 21,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 22,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 23,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": null,
+   "touch": null,
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 25,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH8",
+   "touch": null,
+   "dac": "DAC1",
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: on the ESP32 a read fails while Wi-Fi uses it \u2014 prefer ADC1 (GPIO 32\u201339). Espressif ESP-IDF, ADC oneshot, \"Hardware Limitations\""
+   ]
+  },
+  {
+   "gpio": 26,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH9",
+   "touch": null,
+   "dac": "DAC2",
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: on the ESP32 a read fails while Wi-Fi uses it \u2014 prefer ADC1 (GPIO 32\u201339). Espressif ESP-IDF, ADC oneshot, \"Hardware Limitations\""
+   ]
+  },
+  {
+   "gpio": 27,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC2_CH7",
+   "touch": "TOUCH7",
+   "dac": null,
+   "limitations": [],
+   "warnings": [
+    "ADC2 shares its hardware with Wi-Fi: on the ESP32 a read fails while Wi-Fi uses it \u2014 prefer ADC1 (GPIO 32\u201339). Espressif ESP-IDF, ADC oneshot, \"Hardware Limitations\""
+   ]
+  },
+  {
+   "gpio": 32,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH4",
+   "touch": "TOUCH9",
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 33,
+   "usable": true,
+   "input": true,
+   "output": true,
+   "pull": true,
+   "pwm": true,
+   "adc": "ADC1_CH5",
+   "touch": "TOUCH8",
+   "dac": null,
+   "limitations": [],
+   "warnings": []
+  },
+  {
+   "gpio": 34,
+   "usable": true,
+   "input": true,
+   "output": false,
+   "pull": false,
+   "pwm": false,
+   "adc": "ADC1_CH6",
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "input_only"
+   ],
+   "warnings": [
+    "input only: no output, no internal pull-up or pull-down"
+   ]
+  },
+  {
+   "gpio": 35,
+   "usable": true,
+   "input": true,
+   "output": false,
+   "pull": false,
+   "pwm": false,
+   "adc": "ADC1_CH7",
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "input_only"
+   ],
+   "warnings": [
+    "input only: no output, no internal pull-up or pull-down"
+   ]
+  },
+  {
+   "gpio": 36,
+   "usable": true,
+   "input": true,
+   "output": false,
+   "pull": false,
+   "pwm": false,
+   "adc": "ADC1_CH0",
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "input_only"
+   ],
+   "warnings": [
+    "input only: no output, no internal pull-up or pull-down"
+   ]
+  },
+  {
+   "gpio": 37,
+   "usable": true,
+   "input": true,
+   "output": false,
+   "pull": false,
+   "pwm": false,
+   "adc": "ADC1_CH1",
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "input_only"
+   ],
+   "warnings": [
+    "input only: no output, no internal pull-up or pull-down"
+   ]
+  },
+  {
+   "gpio": 38,
+   "usable": true,
+   "input": true,
+   "output": false,
+   "pull": false,
+   "pwm": false,
+   "adc": "ADC1_CH2",
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "input_only"
+   ],
+   "warnings": [
+    "input only: no output, no internal pull-up or pull-down"
+   ]
+  },
+  {
+   "gpio": 39,
+   "usable": true,
+   "input": true,
+   "output": false,
+   "pull": false,
+   "pwm": false,
+   "adc": "ADC1_CH3",
+   "touch": null,
+   "dac": null,
+   "limitations": [
+    "input_only"
+   ],
+   "warnings": [
+    "input only: no output, no internal pull-up or pull-down"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "id": "shutter",
+ "name": "Shutter (up / down)",
+ "description": "Two relays for a shutter or a valve motor that must never get both directions at once: they are interlocked.",
+ "io": [
+  {"kind": "relay", "name": "Shutter up", "interlock": "shutter"},
+  {"kind": "relay", "name": "Shutter down", "interlock": "shutter"}
+ ]
+}

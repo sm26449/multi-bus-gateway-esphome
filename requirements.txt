@@ -1,0 +1,4 @@
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29   # brings websockets: the ESPHome dashboard's build stream
+paho-mqtt>=2.0,<3
+jsonschema>=4.20,<5     # board profiles of the user's, checked against boards/schema.json

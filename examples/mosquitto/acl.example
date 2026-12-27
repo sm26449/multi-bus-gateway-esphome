@@ -1,0 +1,21 @@
+# Mosquitto ACL for a gateway with ESP nodes. Once `acl_file` is set, whatever is
+# not allowed here is denied, so every account the broker has needs a block.
+
+# The gateway's own account: put its name (MQTT_USERNAME in the GATEWAY's .env).
+user mbg
+topic readwrite #
+
+# This service (MQTT_USERNAME in .env)
+user mbg-esphome
+topic readwrite mbg/nodes/#
+
+# Every node (NODE_MQTT_USERNAME in .env). It says what it is and what it reads,
+# and hears commands; it can never send one.
+user mbg-node
+topic write mbg/nodes/+/announce
+topic write mbg/nodes/+/event
+topic write mbg/nodes/+/status
+topic write mbg/nodes/+/log
+topic write mbg/nodes/+/+/+/state
+topic read mbg/nodes/+/cmd
+topic read mbg/nodes/+/+/+/command

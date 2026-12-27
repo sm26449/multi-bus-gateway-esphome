@@ -1,0 +1,28 @@
+# The gateway at /, its ESP page at /nodes, with the gateway's login in front.
+# Caddy must be on the gateway's docker network. Put your own name in place of
+# gateway.example.com; for a name only your LAN knows, add `tls internal` and
+# trust Caddy's own certificate authority. Give Caddy's container the service's
+# PROXY_SECRET as an environment variable.
+gateway.example.com {
+	@nodes path /nodes /nodes/*
+	handle @nodes {
+		# `route` keeps this order; without it Caddy would sort the lines, and
+		# drop the headers after the login instead of before it
+		route {
+			# drop what the client sent, then take both from the gateway's answer
+			request_header -X-Mbg-User
+			request_header -X-Mbg-Role
+			forward_auth multi-bus-gateway:8080 {
+				uri /api/auth/forward
+				copy_headers X-Mbg-User X-Mbg-Role
+			}
+			reverse_proxy mbg-esphome:8090 {
+				# says the request came through this proxy: refused otherwise
+				header_up X-Mbg-Proxy-Secret {env.PROXY_SECRET}
+			}
+		}
+	}
+	handle {
+		reverse_proxy multi-bus-gateway:8080
+	}
+}

@@ -1,0 +1,662 @@
+{
+ "schema_version": 2,
+ "version": "1.0.0",
+ "vendor": "KinCony",
+ "licence": "CC-BY-4.0",
+ "id": "kincony_kc868_a16",
+ "name": "KinCony KC868-A16 (v1, ESP32)",
+ "family": "esp32",
+ "board": "esp32dev",
+ "flash": "4MB",
+ "module": "ESP32-WROOM-32 (schematic: ESP32-S footprint)",
+ "psram": false,
+ "revision": "v1 (ESP32, LAN8720)",
+ "identify": "an ESP32 module, a CH340C USB chip and a LAN8720 Ethernet PHY; the A16v3 has an ESP32-S3-WROOM-1U, native USB and a W5500 (its own profile)",
+ "usb": "ch340",
+ "network": "wifi+ethernet",
+ "ethernet": {
+  "type": "LAN8720",
+  "mdc_pin": "GPIO23",
+  "mdio_pin": "GPIO18",
+  "clk": {
+   "pin": "GPIO17",
+   "mode": "CLK_OUT"
+  },
+  "phy_addr": 0
+ },
+ "programming": "USB-C through a CH340C; RESET and DOWNLOAD (S2) buttons. Remove the 433 MHz modules (GPIO2/15 are strapping pins), hold S2 while applying 12 V, then flash",
+ "power": "12 V DC (XL1509-5 buck, then a 3.3 V LDO)",
+ "buses": [
+  {
+   "id": "i2c_a",
+   "type": "i2c",
+   "sda": 4,
+   "scl": 5,
+   "frequency": "100kHz",
+   "note": "GPIO5 is a strapping pin; ESPHome needs ignore_strapping_warning for it"
+  },
+  {
+   "id": "rs485",
+   "type": "uart",
+   "label": "RS485",
+   "tx": 13,
+   "rx": 16,
+   "transceiver": "MAX13487EESA (auto-direction)",
+   "note": "RX passes through a 74LVC1G125 buffer"
+  }
+ ],
+ "expanders": [
+  {
+   "id": "pcf_out1",
+   "chip": "pcf8574",
+   "bus": "i2c_a",
+   "address": "0x24",
+   "note": "outputs 1–8 on P0–P7 (U16)"
+  },
+  {
+   "id": "pcf_out2",
+   "chip": "pcf8574",
+   "bus": "i2c_a",
+   "address": "0x25",
+   "note": "outputs 9–16 on P0–P7 (U32)"
+  },
+  {
+   "id": "pcf_in1",
+   "chip": "pcf8574",
+   "bus": "i2c_a",
+   "address": "0x22",
+   "note": "inputs 1–8 on P0–P7 (U14)"
+  },
+  {
+   "id": "pcf_in2",
+   "chip": "pcf8574",
+   "bus": "i2c_a",
+   "address": "0x21",
+   "note": "inputs 9–16 on P0–P7 (U31)"
+  }
+ ],
+ "fixed": [
+  {
+   "kind": "output",
+   "id": "output_1",
+   "name": "Output 1",
+   "expander": "pcf_out1",
+   "pin": 0,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_2",
+   "name": "Output 2",
+   "expander": "pcf_out1",
+   "pin": 1,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_3",
+   "name": "Output 3",
+   "expander": "pcf_out1",
+   "pin": 2,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_4",
+   "name": "Output 4",
+   "expander": "pcf_out1",
+   "pin": 3,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_5",
+   "name": "Output 5",
+   "expander": "pcf_out1",
+   "pin": 4,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_6",
+   "name": "Output 6",
+   "expander": "pcf_out1",
+   "pin": 5,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_7",
+   "name": "Output 7",
+   "expander": "pcf_out1",
+   "pin": 6,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_8",
+   "name": "Output 8",
+   "expander": "pcf_out1",
+   "pin": 7,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_9",
+   "name": "Output 9",
+   "expander": "pcf_out2",
+   "pin": 0,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_10",
+   "name": "Output 10",
+   "expander": "pcf_out2",
+   "pin": 1,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_11",
+   "name": "Output 11",
+   "expander": "pcf_out2",
+   "pin": 2,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_12",
+   "name": "Output 12",
+   "expander": "pcf_out2",
+   "pin": 3,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_13",
+   "name": "Output 13",
+   "expander": "pcf_out2",
+   "pin": 4,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_14",
+   "name": "Output 14",
+   "expander": "pcf_out2",
+   "pin": 5,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_15",
+   "name": "Output 15",
+   "expander": "pcf_out2",
+   "pin": 6,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "output",
+   "id": "output_16",
+   "name": "Output 16",
+   "expander": "pcf_out2",
+   "pin": 7,
+   "inverted": true,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "mosfet_12_24V"
+   }
+  },
+  {
+   "kind": "input",
+   "id": "input_1",
+   "name": "Input 1",
+   "expander": "pcf_in1",
+   "pin": 0,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "input",
+   "id": "input_2",
+   "name": "Input 2",
+   "expander": "pcf_in1",
+   "pin": 1,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "input",
+   "id": "input_3",
+   "name": "Input 3",
+   "expander": "pcf_in1",
+   "pin": 2,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "input",
+   "id": "input_4",
+   "name": "Input 4",
+   "expander": "pcf_in1",
+   "pin": 3,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "input",
+   "id": "input_5",
+   "name": "Input 5",
+   "expander": "pcf_in1",
+   "pin": 4,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "input",
+   "id": "input_6",
+   "name": "Input 6",
+   "expander": "pcf_in1",
+   "pin": 5,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "input",
+   "id": "input_7",
+   "name": "Input 7",
+   "expander": "pcf_in1",
+   "pin": 6,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "input",
+   "id": "input_8",
+   "name": "Input 8",
+   "expander": "pcf_in1",
+   "pin": 7,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "input",
+   "id": "input_9",
+   "name": "Input 9",
+   "expander": "pcf_in2",
+   "pin": 0,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "input",
+   "id": "input_10",
+   "name": "Input 10",
+   "expander": "pcf_in2",
+   "pin": 1,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "input",
+   "id": "input_11",
+   "name": "Input 11",
+   "expander": "pcf_in2",
+   "pin": 2,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "input",
+   "id": "input_12",
+   "name": "Input 12",
+   "expander": "pcf_in2",
+   "pin": 3,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "input",
+   "id": "input_13",
+   "name": "Input 13",
+   "expander": "pcf_in2",
+   "pin": 4,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "input",
+   "id": "input_14",
+   "name": "Input 14",
+   "expander": "pcf_in2",
+   "pin": 5,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "input",
+   "id": "input_15",
+   "name": "Input 15",
+   "expander": "pcf_in2",
+   "pin": 6,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "input",
+   "id": "input_16",
+   "name": "Input 16",
+   "expander": "pcf_in2",
+   "pin": 7,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "disputed": "the forum's pin list only names 0x21 and 0x22; KinCony's schematic (U14 A1 high = 0x22 → IN_D1–8, U31 A0 high = 0x21 → IN_D9–16) and ESPHome agree on this order. Close input 1 and check which entry follows"
+  },
+  {
+   "kind": "analog_in",
+   "id": "a1",
+   "name": "A1",
+   "gpio": 36,
+   "electrical": {
+    "range": "4-20mA",
+    "scale": {
+     "multiply": 6.6667,
+     "unit": "mA"
+    }
+   },
+   "disputed": "KinCony's schematic draws A1/A2 as 4–20 mA (0 Ω series, 150 Ω shunt R72/R73); the product page, the forum and ESPHome call all four 0–5 V. Measure the terminal's resistance to GND (≈150 Ω = current input) before connecting a voltage source",
+   "note": "schematic: 150 Ω shunt → 3 V at 20 mA, then an LM324 follower"
+  },
+  {
+   "kind": "analog_in",
+   "id": "a2",
+   "name": "A2",
+   "gpio": 34,
+   "electrical": {
+    "range": "4-20mA",
+    "scale": {
+     "multiply": 6.6667,
+     "unit": "mA"
+    }
+   },
+   "disputed": "as A1: the schematic shows a 150 Ω shunt (4–20 mA), the product page says 0–5 V. Measure the terminal's resistance to GND"
+  },
+  {
+   "kind": "analog_in",
+   "id": "a3",
+   "name": "A3",
+   "gpio": 35,
+   "electrical": {
+    "range": "0-5V",
+    "scale": {
+     "multiply": 1.51,
+     "unit": "V"
+    }
+   },
+   "disputed": "the schematic's 5.1 kΩ / 10 kΩ divider (R152/R154) makes this 0–5 V, as the product page says; confirm with a known voltage",
+   "note": "the pin sees 0.662 × the terminal; above ≈4.7 V the ESP32 ADC saturates"
+  },
+  {
+   "kind": "analog_in",
+   "id": "a4",
+   "name": "A4",
+   "gpio": 39,
+   "electrical": {
+    "range": "0-5V",
+    "scale": {
+     "multiply": 1.51,
+     "unit": "V"
+    }
+   },
+   "disputed": "as A3: 0–5 V by the schematic (R153/R155) and the product page; confirm with a known voltage"
+  },
+  {
+   "kind": "onewire_port",
+   "id": "ow_1",
+   "name": "HT1 (1-Wire)",
+   "gpio": 32,
+   "electrical": {
+    "onboard_pullup": true
+   }
+  },
+  {
+   "kind": "onewire_port",
+   "id": "ow_2",
+   "name": "HT2 (1-Wire)",
+   "gpio": 33,
+   "electrical": {
+    "onboard_pullup": true
+   }
+  },
+  {
+   "kind": "onewire_port",
+   "id": "ow_3",
+   "name": "HT3 (1-Wire)",
+   "gpio": 14,
+   "electrical": {
+    "onboard_pullup": true
+   }
+  },
+  {
+   "kind": "rf_rx",
+   "id": "rf_rx",
+   "name": "433 MHz receiver",
+   "gpio": 2,
+   "note": "plug-in 433 MHz receiver socket. GPIO2 is a strapping pin: remove the module to flash"
+  },
+  {
+   "kind": "rf_tx",
+   "id": "rf_tx",
+   "name": "433 MHz transmitter",
+   "gpio": 15,
+   "note": "plug-in 433 MHz transmitter socket. GPIO15 is a strapping pin"
+  }
+ ],
+ "headers": [
+  {
+   "name": "HT1–HT3 terminal (3V3, HT3, HT2, HT1, GND)",
+   "gpios": [
+    32,
+    33,
+    14
+   ]
+  }
+ ],
+ "reserved": [
+  {
+   "gpio": 0,
+   "why": "boot mode: DOWNLOAD button and the CH340C auto-reset"
+  },
+  {
+   "gpio": 1,
+   "why": "UART0 TX to the CH340C"
+  },
+  {
+   "gpio": 3,
+   "why": "UART0 RX from the CH340C"
+  },
+  {
+   "gpio": 19,
+   "why": "Ethernet RMII TXD0 (LAN8720)"
+  },
+  {
+   "gpio": 21,
+   "why": "Ethernet RMII TX_EN (LAN8720)"
+  },
+  {
+   "gpio": 22,
+   "why": "Ethernet RMII TXD1 (LAN8720)"
+  },
+  {
+   "gpio": 25,
+   "why": "Ethernet RMII RXD0 (LAN8720)"
+  },
+  {
+   "gpio": 26,
+   "why": "Ethernet RMII RXD1 (LAN8720)"
+  },
+  {
+   "gpio": 27,
+   "why": "Ethernet RMII CRS_DV (LAN8720)"
+  },
+  {
+   "gpio": 12,
+   "why": "flash-voltage strap, pulled down by 10 kΩ (R41) and not brought out"
+  }
+ ],
+ "notes": [
+  "The 16 outputs are MOSFETs (NCE60P10K through TLP181 optocouplers) that switch the 12/24 V supply to a load such as a relay coil or a valve, not relay contacts. They are active-low on the PCF8574 (inverted), as KinCony's YAML has them.",
+  "The 16 inputs are EL357-optocoupled dry contacts, active-low (inverted).",
+  "The HT1–HT3 terminals have 4.7 kΩ pull-ups to 3.3 V and 100 Ω series resistors on the board.",
+  "Wi-Fi and Ethernet together need ESPHome 2026.8 or later (network: priority); on older ESPHome the node is Ethernet-only.",
+  "The 433 MHz modules sit on GPIO2 and GPIO15, both strapping pins: take them out before flashing over USB."
+ ],
+ "sources": [
+  {
+   "what": "KinCony schematic (KC868-A16): PCF8574 address pins, MOSFET and input stages, analog stages, ESP32 nets, 1-Wire pull-ups",
+   "url": "https://www.kincony.com/download/KC868-A16-schematic.pdf",
+   "checked": "2026-10-11",
+   "conflict": "draws A1/A2 as 4–20 mA (150 Ω shunt) where every other source says 0–5 V"
+  },
+  {
+   "what": "KinCony forum: KC868-A16 ESP32 I/O pin define (+ HT1–3 = 32, 33, 14)",
+   "url": "https://www.kincony.com/forum/printthread.php?tid=1666",
+   "checked": "2026-10-11",
+   "conflict": "lists the input expanders as 0x21 then 0x22 without saying which carries inputs 1–8"
+  },
+  {
+   "what": "KinCony page: KC868-A16 hardware review (0–5 V analog, MOSFET outputs, CH340C, MAX13487, power)",
+   "url": "https://www.kincony.com/esp32-board-16-channel-relay-hardware.html",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "devices.esphome.io (LAN8720 clk: GPIO17 CLK_OUT, inputs 1–8 at 0x22)",
+   "url": "https://devices.esphome.io/devices/KinCony-KC868-A16",
+   "checked": "2026-10-11"
+  }
+ ]
+}

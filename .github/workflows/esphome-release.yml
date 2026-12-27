@@ -1,0 +1,32 @@
+# Once a week: is there a newer stable ESPHome than the one the compiler is built
+# on? Then one issue says so. It changes nothing else, and runs only in the
+# public repository: in a fork or a private copy the job is skipped.
+name: ESPHome release
+
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+# two runs at once could both find no issue yet
+concurrency:
+  group: esphome-release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'sm26449/multi-bus-gateway-esphome'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_esphome_release.py
+        env:
+          GH_TOKEN: ${{ github.token }}

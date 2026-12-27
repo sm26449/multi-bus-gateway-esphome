@@ -1,0 +1,314 @@
+{
+ "schema_version": 2,
+ "id": "kincony_kc868_a4",
+ "version": "1.0.0",
+ "name": "KinCony KC868-A4 (ESP32)",
+ "vendor": "KinCony",
+ "licence": "CC-BY-4.0",
+ "family": "esp32",
+ "board": "esp32dev",
+ "flash": "4MB",
+ "module": "ESP32-WROOM-32",
+ "psram": false,
+ "revision": "schematic ESP32Learn (2021-05-09)",
+ "identify": "4 relays driven straight from GPIOs, 4 analog and 2 analog-output terminals, a DB9 RS232 port, an IR receiver and a buzzer; no Ethernet, no I2C expanders (the A4S has PCF8574s, Ethernet and GSM)",
+ "usb": "ch340",
+ "network": "wifi",
+ "programming": "USB through a CH340C with DTR/RTS auto-reset; S1 is reset (EN), S2 is GPIO0. If an upload does not start, hold S2 during it",
+ "power": "12 V DC (an XL1509 buck to 5 V and an LM1117 to 3.3 V); the 0–10 V outputs and the analog op-amps run from the 12 V",
+ "buses": [
+  {
+   "id": "rs232",
+   "type": "uart",
+   "label": "RS232 (DB9)",
+   "tx": 17,
+   "rx": 16,
+   "transceiver": "SP3232EEN"
+  }
+ ],
+ "fixed": [
+  {
+   "kind": "relay",
+   "id": "relay_1",
+   "name": "Relay 1",
+   "gpio": 2,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "relay_250VAC_10A"
+   },
+   "note": "through a 74HCT125 buffer and a ULN2003: active-high. GPIO2 is a strapping pin"
+  },
+  {
+   "kind": "relay",
+   "id": "relay_2",
+   "name": "Relay 2",
+   "gpio": 15,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "relay_250VAC_10A"
+   },
+   "note": "GPIO15 is a strapping pin"
+  },
+  {
+   "kind": "relay",
+   "id": "relay_3",
+   "name": "Relay 3",
+   "gpio": 5,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "relay_250VAC_10A"
+   },
+   "note": "GPIO5 is a strapping pin"
+  },
+  {
+   "kind": "relay",
+   "id": "relay_4",
+   "name": "Relay 4",
+   "gpio": 4,
+   "restore_mode": "ALWAYS_OFF",
+   "electrical": {
+    "range": "relay_250VAC_10A"
+   }
+  },
+  {
+   "kind": "input",
+   "id": "input_1",
+   "name": "Input 1",
+   "gpio": 36,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   },
+   "note": "EL357 optocoupler, 4.7 kΩ pull-up to 3.3 V: LOW when the contact closes"
+  },
+  {
+   "kind": "input",
+   "id": "input_2",
+   "name": "Input 2",
+   "gpio": 39,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   }
+  },
+  {
+   "kind": "input",
+   "id": "input_3",
+   "name": "Input 3",
+   "gpio": 27,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   }
+  },
+  {
+   "kind": "input",
+   "id": "input_4",
+   "name": "Input 4",
+   "gpio": 14,
+   "inverted": true,
+   "electrical": {
+    "range": "dry_contact",
+    "optocoupled": true
+   }
+  },
+  {
+   "kind": "analog_in",
+   "id": "a1",
+   "name": "A1 (0–5 V)",
+   "gpio": 32,
+   "electrical": {
+    "range": "0-5V",
+    "scale": {
+     "multiply": 1.51,
+     "unit": "V"
+    }
+   },
+   "note": "5.1 kΩ / 10 kΩ divider and an LM324 follower (schematic net INA1, terminal CHA1)",
+   "disputed": "KinCony's forum pin list calls GPIO34 A1 and GPIO32 A3; the schematic, the Arduino guide and the ESPHome page put A1 on GPIO32. Apply a known voltage to each terminal and see which pin moves"
+  },
+  {
+   "kind": "analog_in",
+   "id": "a2",
+   "name": "A2 (0–5 V)",
+   "gpio": 33,
+   "electrical": {
+    "range": "0-5V",
+    "scale": {
+     "multiply": 1.51,
+     "unit": "V"
+    }
+   },
+   "note": "5.1 kΩ / 10 kΩ divider and an LM324 follower (net INA2, terminal CHA0)",
+   "disputed": "the forum pin list calls GPIO35 A2 and GPIO33 A4: check which terminal moves this pin"
+  },
+  {
+   "kind": "analog_in",
+   "id": "a3",
+   "name": "A3 (4–20 mA)",
+   "gpio": 34,
+   "electrical": {
+    "range": "4-20mA",
+    "scale": {
+     "multiply": 6.6667,
+     "unit": "mA"
+    }
+   },
+   "note": "150 Ω shunt and an LM324 follower (net INA3, terminal CHA3): 20 mA = 3.0 V on the pin",
+   "disputed": "the forum pin list calls GPIO34 A1: check which terminal moves this pin"
+  },
+  {
+   "kind": "analog_in",
+   "id": "a4",
+   "name": "A4 (4–20 mA)",
+   "gpio": 35,
+   "electrical": {
+    "range": "4-20mA",
+    "scale": {
+     "multiply": 6.6667,
+     "unit": "mA"
+    }
+   },
+   "note": "150 Ω shunt and an LM324 follower (net INA4, terminal CHA2)",
+   "disputed": "the forum pin list calls GPIO35 A2: check which terminal moves this pin"
+  },
+  {
+   "kind": "dac",
+   "id": "da1",
+   "name": "DAC 1 (0–10 V)",
+   "gpio": 26,
+   "electrical": {
+    "range": "0-10V"
+   },
+   "note": "TLC2262 with a gain of 3 (3.3 V → ~9.9 V); needs the 12 V supply. Schematic net DAC1 → DAOU1",
+   "disputed": "the schematic and the Arduino guide put DAC1 on GPIO26; the forum pin list and the ESPHome page say GPIO25. Set one output and measure which terminal follows"
+  },
+  {
+   "kind": "dac",
+   "id": "da2",
+   "name": "DAC 2 (0–10 V)",
+   "gpio": 25,
+   "electrical": {
+    "range": "0-10V"
+   },
+   "note": "schematic net DAC2 → DAOU2",
+   "disputed": "the forum pin list and the ESPHome page call GPIO25 DAC1: measure which terminal follows"
+  },
+  {
+   "kind": "onewire_port",
+   "id": "ow_1",
+   "name": "1-Wire",
+   "gpio": 13,
+   "electrical": {
+    "onboard_pullup": true
+   },
+   "note": "header P2 (TEPP1): 4.7 kΩ pull-up to 3.3 V and 100 Ω series on the board"
+  },
+  {
+   "kind": "buzzer",
+   "id": "buzzer",
+   "name": "Buzzer",
+   "gpio": 18,
+   "note": "through an SS8050: HIGH sounds it"
+  },
+  {
+   "kind": "rf_rx",
+   "id": "rf_rx",
+   "name": "433 MHz receiver",
+   "gpio": 19,
+   "note": "module socket (fitted in some bundles), through a 74LVC1G125"
+  },
+  {
+   "kind": "rf_tx",
+   "id": "rf_tx",
+   "name": "433 MHz transmitter",
+   "gpio": 21,
+   "note": "module socket (fitted in some bundles)"
+  },
+  {
+   "kind": "ir_rx",
+   "id": "ir_rx",
+   "name": "IR receiver",
+   "gpio": 23,
+   "note": "VS1838B on the board"
+  },
+  {
+   "kind": "ir_tx",
+   "id": "ir_tx",
+   "name": "IR transmitter",
+   "gpio": 22,
+   "note": "through an SS8050 to the IR LED header"
+  }
+ ],
+ "reserved": [
+  {
+   "gpio": 0,
+   "why": "boot mode: S2 button and the CH340 auto-reset"
+  },
+  {
+   "gpio": 1,
+   "why": "UART0 TX to the CH340C"
+  },
+  {
+   "gpio": 3,
+   "why": "UART0 RX from the CH340C"
+  },
+  {
+   "gpio": 12,
+   "why": "the 2021 schematic routes the second 1-Wire line (TEPP2, with a 4.7 kΩ pull-up) to GPIO12, the flash-voltage strap; KinCony documents only GPIO13. Do not use it"
+  }
+ ],
+ "notes": [
+  "Relays 1–3 are on strapping pins (GPIO2, 15, 5): they may click briefly at reset or while flashing. Don't switch a load that must never pulse.",
+  "Every GPIO is taken: there are no free pins for your own wiring.",
+  "The analog terminals: two 0–5 V (5.1 kΩ/10 kΩ divider, ×1.51 to volts; ESP32 reads up to ~3.1 V at 12 dB, so the top ~0.3 V is clipped) and two 4–20 mA (150 Ω shunt, ×6.6667 to mA), all buffered by an LM324. Scales come from the schematic's resistors, not from a measurement.",
+  "The schematic's terminal block P10 is ordered CHA0, CHA1, CHA2, CHA3, which does not follow A1–A4 by GPIO: confirm the silkscreen before wiring.",
+  "The 0–10 V outputs need the 12 V supply; ESP32 DACs are 8-bit (~40 mV steps at the terminal).",
+  "RS232: TX GPIO17, RX GPIO16 (SP3232), on the DB9 — the schematic and the ESPHome page agree."
+ ],
+ "sources": [
+  {
+   "what": "KinCony schematic KC868-A4 (PDF, 2021-05-09)",
+   "url": "https://www.kincony.com/download/KC868-A4-schematic.pdf",
+   "checked": "2026-10-11",
+   "conflict": "A1–A4 = GPIO32/33/34/35 and DAC1 = GPIO26, unlike the forum pin list; second 1-Wire net on GPIO12"
+  },
+  {
+   "what": "KinCony forum: KC868-A4 I/O pin define (Arduino)",
+   "url": "https://www.kincony.com/forum/printthread.php?tid=282",
+   "checked": "2026-10-11",
+   "conflict": "A1 = 34, A2 = 35, A3 = 32, A4 = 33 and DAC1 = 25"
+  },
+  {
+   "what": "KinCony KC868-A4 Arduino guide (pinout, ranges, DAC)",
+   "url": "https://www.kincony.com/?p=5465",
+   "checked": "2026-10-11",
+   "conflict": "DAC1 = 26, DAC2 = 25 (agrees with the schematic)"
+  },
+  {
+   "what": "KinCony product page",
+   "url": "https://www.kincony.com/arduino-esp32-4-channel-relay-module.html",
+   "checked": "2026-10-11"
+  },
+  {
+   "what": "devices.esphome.io: KinCony KC868-A4",
+   "url": "https://devices.esphome.io/devices/kincony-kc868-a4/",
+   "checked": "2026-10-11",
+   "conflict": "analog output1 = GPIO25; its pinout table also lists the inputs on GPIO2/15/5/4 (a copy error: its YAML uses 36/39/27/14)"
+  },
+  {
+   "what": "blakadder Tasmota template",
+   "url": "https://templates.blakadder.com/kincony_KC868-A4.html",
+   "checked": "2026-10-11",
+   "conflict": "numbers the relays 4→GPIO2, 1→GPIO4, 2→GPIO5, 3→GPIO15 and the analog inputs like the forum (1 = GPIO34); the schematic, the forum and the Arduino guide all put Relay 1 on GPIO2"
+  },
+  {
+   "what": "ESPHome Device Builder manifest",
+   "url": "https://github.com/esphome/device-builder/blob/main/esphome_device_builder/definitions/boards/kincony_kc868_a4/manifest.yaml",
+   "checked": "2026-10-11"
+  }
+ ]
+}
