@@ -3,11 +3,16 @@
 FROM python:3.11-slim@sha256:bab1b7ef4b450c81002278d035eff85ebe394ae94df904f7a3ba14f7e16e487b
 LABEL org.opencontainers.image.licenses="AGPL-3.0-or-later"
 
+# Debian's security fixes newer than the base image's last rebuild; the scan of a release refuses it without them
+RUN apt-get update && apt-get dist-upgrade -y --no-install-recommends && apt-get clean && rm -rf /var/lib/apt/lists/*
+
 RUN useradd --uid 10001 --user-group --no-create-home --shell /usr/sbin/nologin mbg
 WORKDIR /srv
 # the lock, not the ranges: a rebuild on another day installs what was tested
 COPY requirements.lock .
-RUN pip install --no-cache-dir --no-deps -r requirements.lock
+RUN pip install --no-cache-dir --no-deps -r requirements.lock \
+    # the service needs neither build tool, and the scan flags what they bring along
+    && pip uninstall -y setuptools wheel
 COPY app ./app
 COPY static ./static
 COPY firmware ./firmware

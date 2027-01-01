@@ -42,6 +42,7 @@ jobs:
       id-token: write        # signed provenance (Sigstore)
       attestations: write
     strategy:
+      fail-fast: false        # one image refused by its scan does not stop the other half way
       matrix:
         include:
           - {context: ., suffix: "", scan: "1"}
