@@ -18,7 +18,7 @@ services:
   mbg-esphome:
     <<: *common
     build: .
-    image: mbg-esphome:local
+    image: ghcr.io/sm26449/multi-bus-gateway-esphome:${MBG_ESP_VERSION:-latest}
     init: true
     depends_on:
       esphome-compiler: {condition: service_healthy}
@@ -60,7 +60,7 @@ services:
   esphome-compiler:
     <<: *common
     build: ./compiler
-    image: mbg-esphome-compiler:local
+    image: ghcr.io/sm26449/multi-bus-gateway-esphome-compiler:${MBG_ESP_VERSION:-latest}
     init: true
     networks: [compiler]
     volumes:
@@ -75,7 +75,7 @@ services:
   # asks the gateway as a visitor: with its login off everyone would be admin,
   # so the proxy below is not started
   login-check:
-    image: mbg-esphome:local
+    image: ghcr.io/sm26449/multi-bus-gateway-esphome:${MBG_ESP_VERSION:-latest}
     profiles: [proxy]
     command: ["python", "-m", "app.check_login"]
     depends_on:

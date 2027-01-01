@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2027-01-01)
 
 The first public version.
 
@@ -16,5 +16,8 @@ The first public version.
   gates.
 - **A secret shared by the reverse proxy and the service** (`PROXY_SECRET`, required by `docker-compose.yml`): no other
   container can forge the login.
+- **An example for the grid and a generator** (preview): a board that starts a generator when the grid goes, moves the load to it and back, with
+  its wiring guide.
+- **Images** of both containers for amd64 and arm64.
 - **A weekly check** opens an issue when ESPHome has a newer stable release than the compiler's.
 - The page in English and Romanian.

@@ -23,7 +23,7 @@ The page in a real browser (`tests/e2e/*.mjs`, Playwright; each file's header sa
 
 ```sh
 git pull                              # or check out the version you want
-docker compose build
+docker compose pull                   # or, for a change of your own: docker compose build
 docker compose up -d
 ```
 
@@ -32,7 +32,7 @@ needed**: rebuild the images (below). Nodes keep running their old image until t
 
 ## Rollback
 
-Check out the earlier version, then `docker compose build && docker compose up -d`. The service's data (`nodes.json`,
+Check out the earlier version, set `MBG_ESP_VERSION` to it in `.env`, then `docker compose pull && docker compose up -d`. The service's data (`nodes.json`,
 `builds.json`) is compatible in both directions: unknown keys are ignored. A build's identity protects against a stale
 "built": a different YAML or core is a different identity, and so a rebuild.
 

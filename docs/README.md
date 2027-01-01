@@ -46,5 +46,5 @@ Start here. Every document says what is true **now** and marks what is planned.
 | `boards/` | the built-in board profiles (JSON, schema v2), `_chips/` (each chip family's pins), `schema.json` and a README with the boards' table ([board-profiles.md](board-profiles.md)) | this repo; chip data from Espressif's esp-hal (credited in NOTICE) |
 | `docs/` | this documentation | this repo |
 | `Dockerfile`, `requirements.txt`, `requirements.lock`, `requirements-dev.txt`, `ruff.toml` | the image and the Python dependencies | this repo |
-| `docker-compose.yml`, `.env.example`, `examples/` | running it next to a gateway: the service, the compiler, an optional Traefik; the broker accounts' ACL; a Caddyfile | this repo |
+| `docker-compose.yml`, `.env.example`, `examples/` | running it next to a gateway: the service, the compiler, an optional Traefik; the broker accounts' ACL; a Caddyfile; [generator-transfer](../examples/generator-transfer/README.md), a node that moves the load from the grid to a generator and back (preview) | this repo |
 | `LICENSE`, `NOTICE`, `THIRD-PARTY-LICENSES.txt` | AGPL-3.0-or-later; third-party credits and licence texts | this repo |

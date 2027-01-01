@@ -21,3 +21,4 @@ The records are kept as they were decided. Where one differs from what the code 
 | [0012](0012-mbg-writes-to-a-node.md) | MBG writes to a node: a command per output, verified by its state | 2026-11-24 |
 | [0013](0013-local-thermostat-guard.md) | A guard in mode "always": a local thermostat from the coldest of several sensors, with a mode MBG sets | 2026-11-25 |
 | [0014](0014-proxy-secret.md) | A secret shared by the reverse proxy and the service, so that no other container can forge the login | 2026-12-26 |
+| [0016](0016-generator-transfer.md) | Grid to generator: an example whose decisions run on the board, interlocked by wiring first, proven by contacts, tested against a simulated panel | 2026-12-31 |

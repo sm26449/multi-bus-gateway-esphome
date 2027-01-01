@@ -10,7 +10,7 @@ citiri și comenzi în gateway.
 E un **proiect separat** de gateway: depozit, containere și versiuni proprii. Gateway-ul merge fără el. El nu merge fără
 gateway, al cărui login îl folosește. Construiește firmware cu [ESPHome](https://esphome.io) și nu e afiliat cu ESPHome.
 
-> **Stadiu: 0.1.0, încă nelansat.** Rulează într-o singură instalație reală. Citește [ce s-a testat](#ce-s-a-testat-și-ce-nu)
+> **Stadiu: 0.1.0, prima versiune.** Rulează într-o singură instalație reală. Citește [ce s-a testat](#ce-s-a-testat-și-ce-nu)
 > înainte să legi ceva important.
 
 ## Ce face
@@ -25,6 +25,8 @@ gateway, al cărui login îl folosește. Construiește firmware cu [ESPHome](htt
   sau termostat local pe un releu.
 - **Magistrale:** RS485 ca port Modbus RTU transparent pentru gateway; CAN ca SLCAN sau decodat în citiri. Trimiterea e
   oprită dacă nu o permiți.
+- **Un exemplu pentru rețea și generator** (de probă, nerulat încă într-un tablou real): o placă ce pornește generatorul, mută consumatorii pe el și înapoi.
+  [Cablare și ghid](examples/generator-transfer/README.ro.md).
 - **Trimite nodul în gateway** ca șablon și dispozitiv; ieșirile devin comenzi, în spatele protecțiilor gateway-ului.
 
 ## Plăci
@@ -90,7 +92,8 @@ admin.
 **5. Pornește-l** și deschide `https://<numele gateway-ului>/nodes/`:
 
 ```sh
-docker compose up -d --build
+docker compose pull        # or: docker compose build
+docker compose up -d
 docker compose ps
 ```
 
@@ -118,7 +121,7 @@ Pentru a raporta o problemă: [SECURITY.md](SECURITY.md).
 - O singură compilare odată. Web Serial merge doar în Chrome și Edge, prin HTTPS.
 - Actualizările sunt verificate cu MD5, nu semnate.
 - Schimbarea adresei brokerului, a adresei de actualizare sau a contului nodurilor cere recompilarea și actualizarea tuturor nodurilor.
-- Nu publicăm imagini: le construiești tu pe amândouă.
+- Imaginile sunt publicate la fiecare versiune (amd64 și arm64). Cea a compilatorului conține imaginea ESPHome, deci e mare.
 
 ## Licență
 

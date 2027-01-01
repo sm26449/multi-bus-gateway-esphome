@@ -10,7 +10,7 @@ It is a **separate project** from the gateway: its own repository, containers an
 It does not work without the gateway, whose login it uses. It builds firmware with [ESPHome](https://esphome.io) and is
 not affiliated with ESPHome.
 
-> **Status: 0.1.0, not released yet.** It runs in one real installation. Read [what was tested](#what-was-tested-and-what-was-not)
+> **Status: 0.1.0, the first release.** It runs in one real installation. Read [what was tested](#what-was-tested-and-what-was-not)
 > before you wire anything that matters.
 
 ## What it does
@@ -25,6 +25,8 @@ not affiliated with ESPHome.
   guard or a local thermostat on a relay.
 - **Buses:** RS485 as a transparent Modbus RTU port for the gateway; CAN as SLCAN, or decoded into readings. Sending is off
   unless you allow it.
+- **An example for the grid and a generator** (preview, not yet run on a real panel): a board that starts the generator, moves the load to it and back.
+  [Wiring and guide](examples/generator-transfer/README.md).
 - **Sends a node to the gateway** as a template and a device; its outputs become commands behind the gateway's own gates.
 
 The page is in English and Romanian. Every step is in [Getting started](docs/getting-started.md).
@@ -93,7 +95,8 @@ is admin.
 **5. Start it,** and open `https://<your gateway's name>/nodes/`:
 
 ```sh
-docker compose up -d --build
+docker compose pull        # or: docker compose build
+docker compose up -d
 docker compose ps
 ```
 
@@ -121,7 +124,7 @@ To report a problem: [SECURITY.md](SECURITY.md).
 - One build at a time. Web Serial works only in Chrome and Edge, over HTTPS.
 - Updates are checked with an MD5, not signed.
 - Changing the broker's address, the update address or the nodes' account means building and updating every node.
-- No images are published: you build both.
+- Images are published for each version (amd64 and arm64). The compiler's holds ESPHome's own image, so it is large.
 
 ## Development
 

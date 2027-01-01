@@ -1,0 +1,152 @@
+# multi-bus-gateway-esphome — the ESP firmware life for the Multi-Bus Gateway.
+# Copyright (C) 2026 Stefan Maldaianu <stefan@multibus.dev>  — AGPL-3.0-or-later
+#
+# Grid to generator and back, on a KinCony KC868-A6. PREVIEW: compiled and simulated, not yet tried on a panel.
+# READ README.md FIRST: the wiring in it (interlocked contactors) is what keeps the two sources apart, not this file.
+#
+# Needs next to it: transfer.h, and secrets.yaml with wifi_ssid, wifi_password, ota_password, mqtt_host,
+# mqtt_username, mqtt_password.
+
+substitutions:
+  name: generator-transfer
+  topic: generator/transfer            # state on <topic>/state, commands on <topic>/cmd, alive on <topic>/status
+  # seconds
+  grid_lost: "10"                      # without grid, before the generator is asked for
+  start_timeout: "60"                  # to give voltage, at each attempt
+  start_attempts: "3"
+  start_pause: "15"                    # between attempts
+  warm_up: "30"
+  dead_time: "3"                       # both sides open, each way; longer when motors run on (never below 0.5)
+  grid_back: "300"                     # grid good without a break, before the load returns to it
+  cool_down: "180"
+  grid_close: "15"                     # the grid good and its contactor still open for this long: a fault; longer than a timer on K1's coil
+  test_run: "600"
+  # a contact that opens on a generator alarm (a broken wire is then an alarm too): "false"
+  generator_fault_closes: "true"
+
+esphome:
+  name: ${name}
+  includes:
+    - transfer.h
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+preferences:
+  flash_write_interval: 1s             # a fault is kept at once, not a minute later
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  reboot_timeout: 0s                   # without a network it goes on working
+
+# A board that keeps restarting would wait here for an update, with the relays as they were and nobody at the controls.
+# The price: if it cannot start any more, it is written again over USB.
+safe_mode:
+  disabled: true
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+    on_begin:
+      # During an update nobody controls the relays: all of them off first, but the one that holds the grid away
+      - lambda: |-
+          const uint8_t off = transfer::board().holds_grid() ? 0xFE : 0xFF;
+          for (int i = 0; i < 5; i++) if (id(relays).write(&off, 1) == i2c::ERROR_OK) return;
+          App.safe_reboot();
+
+mqtt:
+  id: mqtt_client
+  broker: !secret mqtt_host
+  username: !secret mqtt_username
+  password: !secret mqtt_password
+  reboot_timeout: 0s
+  idf_send_async: true                 # a slow network never holds up the control
+  discovery: false
+  topic_prefix: ${topic}
+  log_topic: null
+  birth_message: {topic: "${topic}/status", payload: online, retain: true}
+  will_message: {topic: "${topic}/status", payload: offline, retain: true}
+  on_connect:
+    - lambda: |-
+        id(connected_at) = millis();
+        id(said) = "";
+  on_message:
+    - topic: ${topic}/cmd
+      then:
+        - lambda: |-
+            // what the broker kept from before is not a command; a stop is taken at any time
+            auto &t = transfer::board();
+            if (x == "test 0") t.stop_test();
+            else if (millis() - id(connected_at) < 10000) ESP_LOGW("transfer", "ignored, just connected: %s", x.c_str());
+            else if (x == "test 1") t.ask_test();
+            else if (x == "block 1") id(blocked) = true;
+            else if (x == "block 0") id(blocked) = false;
+            else if (x == "silence") t.silence();
+            else if (x == "reset") t.ask_reset();
+            else ESP_LOGW("transfer", "not a command: %s", x.c_str());
+
+i2c:
+  sda: 4
+  scl: {number: 15, ignore_strapping_warning: true}
+  frequency: 100kHz
+
+# Two PCF8574, spoken to directly: one read is all six inputs at one moment, and the answer says whether it was one.
+i2c_device:
+  - {id: relays, address: 0x24}        # bit 0..5 = R1..R6, 0 = energised
+  - {id: inputs, address: 0x22}        # bit 0..5 = DI1..DI6, 0 = its contact to GND is closed
+
+globals:
+  - {id: kept_cause, type: uint8_t, restore_value: true, initial_value: "0"}
+  - {id: blocked, type: bool, restore_value: true, initial_value: "false"}
+  - {id: connected_at, type: uint32_t, initial_value: "0"}
+  - {id: said_at, type: uint32_t, initial_value: "0"}
+  - {id: said, type: "std::string"}
+
+interval:
+  - interval: 50ms
+    then:
+      - lambda: |-
+          static bool begun = false;
+          auto &t = transfer::board();
+          if (!begun) {
+            begun = true;
+            transfer::Config c;
+            c.lost = ${grid_lost} * 1000UL, c.start = ${start_timeout} * 1000UL, c.starts = ${start_attempts}, c.pause = ${start_pause} * 1000UL;
+            c.warm = ${warm_up} * 1000UL, c.dead = uint32_t(${dead_time} * 1000), c.back = ${grid_back} * 1000UL;
+            c.cool = ${cool_down} * 1000UL, c.test = ${test_run} * 1000UL, c.grid_close = ${grid_close} * 1000UL;
+            t = transfer::Transfer(c);
+            t.restore(id(kept_cause));
+          }
+          transfer::In in{};
+          const uint8_t release = 0xFF;                      // a PCF8574 pin is an input while it is written 1
+          uint8_t di = 0xFF;
+          in.valid = id(inputs).write(&release, 1) == i2c::ERROR_OK && id(inputs).read(&di, 1) == i2c::ERROR_OK;
+          in.grid_ok = !(di & 0x01), in.grid_open = !(di & 0x02), in.gen_open = !(di & 0x04), in.gen_ok = !(di & 0x08);
+          in.gen_fault = !(di & 0x10) == ${generator_fault_closes}, in.automatic = !(di & 0x20);
+          static bool taken = true;
+          in.outputs = taken;
+          t.block(id(blocked));
+          const auto was = t.state();
+          const transfer::Out o = t.step(in, millis());
+          // written every time, so that one lost on the bus does not stay lost
+          const uint8_t ry = 0xFF & ~((o.hold_grid ? 0x01 : 0) | (o.close_gen ? 0x02 : 0) | (o.run_gen ? 0x04 : 0) | (o.horn ? 0x08 : 0) | (o.pv ? 0x10 : 0));
+          taken = id(relays).write(&ry, 1) == i2c::ERROR_OK;
+          if (id(kept_cause) != t.cause()) id(kept_cause) = t.cause();
+          if (was != t.state()) ESP_LOGI("transfer", "%s -> %s (%s)", transfer::text(was), transfer::text(t.state()), transfer::text(t.cause()));
+          // a restart frees an I2C bus that hangs; the relays cannot be reached anyway
+          if (t.deaf_for() > 60000) App.safe_reboot();
+
+          char s[256];
+          snprintf(s, sizeof s,
+                   "{\"state\":%d,\"fault\":%d,\"grid_ok\":%d,\"grid_side\":%d,\"gen_side\":%d,\"gen_ok\":%d,\"gen_alarm\":%d,\"auto\":%d,"
+                   "\"inputs\":%d,\"run\":%d,\"horn\":%d,\"blocked\":%d,\"test\":%d,\"starts\":%u,\"warning\":%d}",
+                   t.state(), t.cause(), in.grid_ok, !in.grid_open, !in.gen_open, in.gen_ok, in.gen_fault, in.automatic, in.valid, o.run_gen, o.horn,
+                   t.blocked(), t.state() == transfer::TESTING, (unsigned) t.starts(), t.warning());
+          if (id(mqtt_client).is_connected() && (id(said) != s || millis() - id(said_at) > 30000)) {
+            if (id(mqtt_client).publish("${topic}/state", std::string(s), 1, true)) id(said) = s, id(said_at) = millis();
+          }
